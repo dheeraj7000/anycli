@@ -1,0 +1,57 @@
+# ── Credentials — NEVER commit these ──────────────────────────────────────────
+**/cookies.json
+**/localstorage.json
+deepseek_cookies.json
+deepseek_localstorage.json
+deepseek_localstorage.txt
+
+# ── Browser profiles ──────────────────────────────────────────────────────────
+**/browser_profile/
+**/*_profile/
+deepseek_profile/
+browser_profile/
+
+# ── Daemon runtime files ──────────────────────────────────────────────────────
+**/*.sock
+**/limiter_state.json
+limiter_state.json
+
+# ── Conversation history (contains user prompts) ──────────────────────────────
+**/conversations/
+conversations/
+
+# ── Debug screenshots (may contain session data) ─────────────────────────────
+**/debug/
+debug/
+*.png
+_debug.py
+_debug.png
+
+# ── Python build artifacts ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+MANIFEST
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ── Environment ───────────────────────────────────────────────────────────────
+.env
+.env.*
+*.env
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

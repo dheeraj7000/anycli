@@ -1,0 +1,54 @@
+[project]
+name = "anycli"
+version = "0.2.0"
+description = "Terminal assistant powered by free AI web chats — no API key required"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "AnyCLI Contributors" }]
+keywords = ["ai", "cli", "terminal", "chatgpt", "deepseek", "playwright", "automation", "llm"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Environment :: Console",
+    "Topic :: Utilities",
+    "Intended Audience :: Developers",
+]
+dependencies = [
+    "playwright>=1.40.0",
+    "prompt-toolkit>=3.0.0",
+    "rich>=13.0.0",
+    "pydantic>=2.0.0",
+    "anyio>=4.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-anyio>=0.0.0",
+    "anyio[trio]>=4.0.0",
+]
+
+[project.scripts]
+anycli = "anycli.cli.__main__:main"
+anycli-daemon = "anycli.daemon.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/anycli"
+Repository = "https://github.com/yourusername/anycli"
+"Bug Tracker" = "https://github.com/yourusername/anycli/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+exclude = ["deepseek_cli*", "tests*", "*.egg-info", "build*", "dist*"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
