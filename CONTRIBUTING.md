@@ -5,7 +5,7 @@ Thanks for your interest in contributing!
 ## Dev Setup
 
 ```bash
-git clone https://github.com/yourusername/anycli
+git clone https://github.com/dheeraj7000/anycli
 cd anycli
 pip install -e ".[dev]"
 playwright install chromium

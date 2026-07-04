@@ -43,7 +43,7 @@ playwright install chromium
 
 For development (editable install from source):
 ```bash
-git clone https://github.com/yourusername/anycli
+git clone https://github.com/dheeraj7000/anycli
 cd anycli
 pip install -e .
 playwright install chromium
