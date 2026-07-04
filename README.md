@@ -4,33 +4,37 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Playwright](https://img.shields.io/badge/powered%20by-Playwright-45ba4b)](https://playwright.dev/)
 
-**AnyCLI** is a terminal assistant that routes your questions through the web UIs of popular AI chat services — **no API key required**. It automates a persistent Chromium session via Playwright, giving you a fast interactive REPL or one-shot CLI interface to DeepSeek, ChatGPT, Gemini, and more.
+> **Chat with ChatGPT, DeepSeek, Gemini, and 6 more AI services — straight from your terminal. No API key. No credit card. No limits.**
 
-> **Legal notice:** This tool automates web interfaces without using official APIs. Use may violate the Terms of Service of individual providers. It is intended for **personal experimentation and research only**. You are responsible for reviewing each provider's ToS before use. Account suspension is a real risk. The authors accept no liability.
+```
+$ anycli --provider duckduckgo "Explain how transformers work in 3 sentences"
+
+Transformers use self-attention to weigh the relevance of every word against
+every other word in a sequence simultaneously — unlike RNNs which process
+words one at a time. A stack of these attention layers lets the model build
+rich contextual representations of language. This parallelism is why
+transformers train faster and scale better than their predecessors.
+```
+
+AnyCLI drives real browser sessions behind the scenes (via Playwright), so you get the full power of each provider's free tier — right in your shell. Use it as an interactive REPL, pipe it into scripts, or inline source files for instant code review.
+
+> **Legal notice:** This tool automates web interfaces without using official APIs. Use may violate the Terms of Service of individual providers. It is intended for **personal experimentation and research only**. You are responsible for reviewing each provider's ToS before use. The authors accept no liability.
 
 ---
 
-## Supported Providers
+## 9 Providers. 5 Need Zero Setup.
 
-| Provider | Credentials needed | Notes |
+| Provider | Free to use | Setup |
 |---|---|---|
-| `duckduckgo` | **None** | Fastest zero-setup option |
-| `copilot` | **None** | Microsoft Copilot (limited mode) |
-| `huggingchat` | **None** | HuggingFace open-source models |
-| `perplexity` | **None** | Web-search augmented answers |
-| `you` | **None** | You.com AI chat |
-| `deepseek` | cookies + localStorage | Best free reasoning model |
-| `chatgpt` | cookies | OpenAI ChatGPT |
-| `gemini` | cookies | Google Gemini |
-| `qwen` | cookies + localStorage | Alibaba Qwen |
-
----
-
-## Prerequisites
-
-- Python 3.10 or newer
-- Linux or macOS (Windows: WSL2 recommended)
-- Chromium browser (installed via Playwright — one command, see below)
+| `duckduckgo` | ✅ | Nothing — just run it |
+| `copilot` | ✅ | Nothing — just run it |
+| `huggingchat` | ✅ | Nothing — just run it |
+| `perplexity` | ✅ | Nothing — just run it |
+| `you` | ✅ | Nothing — just run it |
+| `deepseek` | ✅ | Export cookies + localStorage (5 min) |
+| `chatgpt` | ✅ | Export cookies (5 min) |
+| `gemini` | ✅ | Export cookies (5 min) |
+| `qwen` | ✅ | Export cookies + localStorage (5 min) |
 
 ---
 
@@ -38,10 +42,14 @@
 
 ```bash
 pip install anycli
-playwright install chromium
+playwright install chromium   # one-time browser download (~150 MB)
 ```
 
-For development (editable install from source):
+That's it. No accounts, no tokens, no `.env` file.
+
+> Requires Python 3.10+ on Linux or macOS (Windows: WSL2 works great).
+
+**Install from source:**
 ```bash
 git clone https://github.com/dheeraj7000/anycli
 cd anycli
@@ -51,26 +59,40 @@ playwright install chromium
 
 ---
 
-## Quick Start — No credentials needed
+## Quick Start — Zero Setup, Zero Cost
 
-Open **two terminals**:
+Two commands and you're talking to an AI:
 
-**Terminal 1 — start the daemon:**
 ```bash
+# Terminal 1 — start the browser engine
 anycli-daemon --provider duckduckgo
-```
 
-**Terminal 2 — start the REPL:**
-```bash
+# Terminal 2 — start chatting
 anycli --provider duckduckgo
 ```
 
-Or one-shot (non-interactive):
-```bash
-anycli --provider duckduckgo "Explain Dijkstra's algorithm in simple terms"
+```
+AnyCLI — Duckduckgo
+Type a prompt, or /help for commands. Ctrl-D to exit.
+
+› What's the difference between async and parallel?
+  Async is about waiting efficiently — one thread handles many tasks by
+  yielding control while waiting for I/O. Parallel is about doing multiple
+  things at the exact same time across multiple CPU cores...
+
+› /stats
+  Hour: 59 left   Day: 299 left   Burst: 1/5
+
+› /save my-first-session
+  Saved: my-first-session  (id=a3f8c1d2e4b5)
 ```
 
-The daemon keeps Chromium running in the background. The client is a lightweight REPL that connects to it over a Unix socket.
+Or skip the REPL entirely and pipe it like any Unix tool:
+
+```bash
+anycli --provider duckduckgo "Summarise this file: $(cat main.py)"
+git diff HEAD~1 | anycli --provider deepseek "Review this diff for bugs"
+```
 
 ---
 
