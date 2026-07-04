@@ -38,7 +38,6 @@ anycli-daemon = "anycli.daemon.__main__:main"
 
 [project.urls]
 Homepage = "https://github.com/dheeraj7000/anycli"
-Repository = "https://github.com/dheeraj7000/anycli"
 "Bug Tracker" = "https://github.com/dheeraj7000/anycli/issues"
 
 [tool.setuptools.packages.find]

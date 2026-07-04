@@ -4,9 +4,13 @@ Thanks for your interest in contributing!
 
 ## Dev Setup
 
+1. **Fork** the repo on GitHub (click Fork → create your own copy).
+2. Clone your fork:
+
 ```bash
-git clone https://github.com/dheeraj7000/anycli
+git clone https://github.com/<your-username>/anycli
 cd anycli
+git remote add upstream https://github.com/dheeraj7000/anycli
 pip install -e ".[dev]"
 playwright install chromium
 ```
