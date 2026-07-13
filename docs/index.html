@@ -3,87 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AnyCLI — Chat with any AI from your terminal</title>
-<meta name="description" content="Chat with ChatGPT, DeepSeek, Gemini & more from your terminal. No API key. No cost. Free forever.">
-<meta property="og:title" content="AnyCLI — Chat with any AI from your terminal">
-<meta property="og:description" content="Chat with ChatGPT, DeepSeek, Gemini & more from your terminal. No API key. No cost.">
+<title>AnyAPI — Your own free AI API server</title>
+<meta name="description" content="A self-hosted API server backed by 9 free AI providers. Build chatbots, CLIs, and automation without API keys.">
+<meta property="og:title" content="AnyAPI — Your own free AI API server">
+<meta property="og:description" content="Run locally. Call from Python. ChatGPT, DeepSeek, Gemini & 6 more. No key. No cost.">
 <meta property="og:type" content="website">
 <style>
 /* ── Tokens ──────────────────────────────────────────────── */
 :root {
-  --bg:           #F7F5F0;
-  --bg2:          #EDEBE3;
-  --surface:      #E8E4DB;
-  --border:       #D0CBBD;
-  --amber:        #A86A0A;
-  --amber-soft:   rgba(168,106,10,.10);
-  --amber-dim:    rgba(168,106,10,.25);
-  --text:         #1A1814;
-  --text2:        #5C5448;
-  --text3:        #8A8070;
-  --green:        #1A7840;
-  --green-soft:   rgba(26,120,64,.12);
-  --term-bg:      #121008;
-  --term-text:    #E8DFCC;
-  --term-dim:     #6A6255;
-  --term-amber:   #E8A020;
-  --term-green:   #52C87A;
-  --term-border:  #221E18;
-  --radius:       10px;
+  --bg:          #F5F4F0;
+  --bg2:         #ECEAE2;
+  --surface:     #E5E2D8;
+  --border:      #CCCAB8;
+  --amber:       #9A5F08;
+  --amber-soft:  rgba(154,95,8,.09);
+  --amber-dim:   rgba(154,95,8,.22);
+  --text:        #18170F;
+  --text2:       #54503E;
+  --text3:       #8A8672;
+  --green:       #1A7035;
+  --green-soft:  rgba(26,112,53,.11);
+  --blue:        #1A4FA0;
+  --blue-soft:   rgba(26,79,160,.09);
+  --purple:      #60308A;
+  --purple-soft: rgba(96,48,138,.09);
+  --term-bg:     #0F0E0A;
+  --term-text:   #E6DEC8;
+  --term-dim:    #5C5848;
+  --term-amber:  #E8A020;
+  --term-green:  #4EC870;
+  --term-blue:   #60B8F0;
+  --term-border: #1E1C16;
+  --radius:      10px;
 }
 @media (prefers-color-scheme: dark) { :root {
-  --bg:           #0C0B09;
-  --bg2:          #141210;
-  --surface:      #1C1914;
-  --border:       #2A2620;
-  --amber:        #E8A020;
-  --amber-soft:   rgba(232,160,32,.10);
-  --amber-dim:    rgba(232,160,32,.22);
-  --text:         #EDE5D0;
-  --text2:        #7A7060;
-  --text3:        #4A4840;
-  --green:        #52C87A;
-  --green-soft:   rgba(82,200,122,.12);
-  --term-bg:      #090807;
-  --term-text:    #EDE5D0;
-  --term-dim:     #5A5448;
-  --term-amber:   #E8A020;
-  --term-green:   #52C87A;
-  --term-border:  #1C1814;
+  --bg:#0C0B08; --bg2:#131108; --surface:#1A1910; --border:#28261C;
+  --amber:#E8A020; --amber-soft:rgba(232,160,32,.09); --amber-dim:rgba(232,160,32,.2);
+  --text:#EAE3CC; --text2:#78715A; --text3:#484438;
+  --green:#4EC870; --green-soft:rgba(78,200,112,.11);
+  --blue:#60B8F0; --blue-soft:rgba(96,184,240,.09);
+  --purple:#B07DE0; --purple-soft:rgba(176,125,224,.09);
+  --term-bg:#080705; --term-text:#EAE3CC; --term-dim:#504C3C;
+  --term-amber:#E8A020; --term-green:#4EC870; --term-blue:#60B8F0;
+  --term-border:#181610;
 }}
 :root[data-theme="light"] {
-  --bg:#F7F5F0; --bg2:#EDEBE3; --surface:#E8E4DB; --border:#D0CBBD;
-  --amber:#A86A0A; --amber-soft:rgba(168,106,10,.10); --amber-dim:rgba(168,106,10,.25);
-  --text:#1A1814; --text2:#5C5448; --text3:#8A8070;
-  --green:#1A7840; --green-soft:rgba(26,120,64,.12);
-  --term-bg:#121008; --term-text:#E8DFCC; --term-dim:#6A6255;
-  --term-amber:#E8A020; --term-green:#52C87A; --term-border:#221E18;
+  --bg:#F5F4F0; --bg2:#ECEAE2; --surface:#E5E2D8; --border:#CCCAB8;
+  --amber:#9A5F08; --amber-soft:rgba(154,95,8,.09); --amber-dim:rgba(154,95,8,.22);
+  --text:#18170F; --text2:#54503E; --text3:#8A8672;
+  --green:#1A7035; --green-soft:rgba(26,112,53,.11);
+  --blue:#1A4FA0; --blue-soft:rgba(26,79,160,.09);
+  --purple:#60308A; --purple-soft:rgba(96,48,138,.09);
+  --term-bg:#0F0E0A; --term-text:#E6DEC8; --term-dim:#5C5848;
+  --term-amber:#E8A020; --term-green:#4EC870; --term-blue:#60B8F0; --term-border:#1E1C16;
 }
 :root[data-theme="dark"] {
-  --bg:#0C0B09; --bg2:#141210; --surface:#1C1914; --border:#2A2620;
-  --amber:#E8A020; --amber-soft:rgba(232,160,32,.10); --amber-dim:rgba(232,160,32,.22);
-  --text:#EDE5D0; --text2:#7A7060; --text3:#4A4840;
-  --green:#52C87A; --green-soft:rgba(82,200,122,.12);
-  --term-bg:#090807; --term-text:#EDE5D0; --term-dim:#5A5448;
-  --term-amber:#E8A020; --term-green:#52C87A; --term-border:#1C1814;
+  --bg:#0C0B08; --bg2:#131108; --surface:#1A1910; --border:#28261C;
+  --amber:#E8A020; --amber-soft:rgba(232,160,32,.09); --amber-dim:rgba(232,160,32,.2);
+  --text:#EAE3CC; --text2:#78715A; --text3:#484438;
+  --green:#4EC870; --green-soft:rgba(78,200,112,.11);
+  --blue:#60B8F0; --blue-soft:rgba(96,184,240,.09);
+  --purple:#B07DE0; --purple-soft:rgba(176,125,224,.09);
+  --term-bg:#080705; --term-text:#EAE3CC; --term-dim:#504C3C;
+  --term-amber:#E8A020; --term-green:#4EC870; --term-blue:#60B8F0; --term-border:#181610;
 }
 
-/* ── Reset & Base ─────────────────────────────────────────── */
+/* ── Reset ───────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  font-size: 16px;
+  background: var(--bg); color: var(--text);
+  line-height: 1.6; font-size: 16px;
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--amber); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.mono {
-  font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
-}
+.mono { font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace; }
+code { font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace; font-size: 0.88em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
@@ -92,359 +89,277 @@ a:hover { text-decoration: underline; }
 nav {
   position: sticky; top: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 clamp(1.5rem, 5vw, 4rem);
-  height: 56px;
-  background: var(--bg);
+  padding: 0 clamp(1.5rem, 5vw, 4rem); height: 56px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
   border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
 }
 .nav-logo {
   font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--text);
-  letter-spacing: -0.02em;
+  font-size: 1rem; font-weight: 700; color: var(--text); letter-spacing: -0.02em;
 }
-.nav-logo .dollar { color: var(--amber); margin-right: 0.15em; }
-.nav-right { display: flex; align-items: center; gap: 1rem; }
+.nav-logo .accent { color: var(--amber); }
+.nav-right { display: flex; align-items: center; gap: 0.75rem; }
 .btn-ghost {
   font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
-  font-size: 0.78rem;
-  color: var(--text2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 0.35em 0.85em;
-  transition: border-color 0.15s, color 0.15s;
-  cursor: pointer; background: none;
+  font-size: 0.75rem; color: var(--text2);
+  border: 1px solid var(--border); border-radius: 6px; padding: 0.35em 0.85em;
+  transition: border-color 0.15s, color 0.15s; cursor: pointer; background: none;
 }
 .btn-ghost:hover { border-color: var(--amber); color: var(--amber); text-decoration: none; }
 .theme-toggle {
-  font-size: 0.85rem; cursor: pointer; background: none; border: none;
-  color: var(--text3); padding: 4px; line-height: 1;
-  transition: color 0.15s;
+  font-size: 0.9rem; cursor: pointer; background: none; border: none;
+  color: var(--text3); padding: 4px; transition: color 0.15s;
 }
 .theme-toggle:hover { color: var(--amber); }
 
+/* ── Scroll fade ─────────────────────────────────────────── */
+.fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.fade-in.visible { opacity: 1; transform: none; }
+
+/* ── Section base ────────────────────────────────────────── */
+section { padding: clamp(3.5rem, 9vw, 6rem) clamp(1.5rem, 5vw, 4rem); }
+section + section { border-top: 1px solid var(--border); }
+.section-label {
+  font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 0.6rem;
+}
+.section-title {
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem); font-weight: 700;
+  letter-spacing: -0.025em; text-wrap: balance; line-height: 1.2; margin-bottom: 0.5rem;
+}
+.section-sub {
+  font-size: 1rem; color: var(--text2); max-width: 560px; margin-bottom: 2.5rem; line-height: 1.65;
+}
+.centered { text-align: center; }
+.centered .section-sub { margin-left: auto; margin-right: auto; }
+
 /* ── Hero ─────────────────────────────────────────────────── */
 #hero {
-  padding: clamp(4rem, 10vh, 7rem) clamp(1.5rem, 5vw, 4rem) clamp(3rem, 6vh, 5rem);
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+  padding: clamp(4rem, 10vh, 7rem) clamp(1.5rem, 5vw, 4rem) clamp(3rem, 7vh, 5rem);
+  position: relative; overflow: hidden;
 }
 #hero::before {
   content: '';
   position: absolute; inset: 0;
-  background: radial-gradient(ellipse 70% 50% at 50% 0%, var(--amber-soft) 0%, transparent 65%);
+  background: radial-gradient(ellipse 65% 45% at 50% -5%, var(--amber-soft) 0%, transparent 70%);
   pointer-events: none;
 }
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+@media (max-width: 780px) { .hero-inner { grid-template-columns: 1fr; } }
+.hero-text {}
 .hero-eyebrow {
   font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--amber);
-  margin-bottom: 1.25rem;
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;
 }
-.hero-tagline {
-  font-size: clamp(1.6rem, 4vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  text-wrap: balance;
-  margin-bottom: 0.6rem;
-  max-width: 640px;
-  margin-left: auto; margin-right: auto;
+.eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+.hero-h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800;
+  letter-spacing: -0.04em; line-height: 1.1; text-wrap: balance;
+  margin-bottom: 1rem;
 }
-.hero-sub {
-  font-size: 1.05rem;
-  color: var(--text2);
-  margin-bottom: 2.5rem;
-  max-width: 480px;
-  margin-left: auto; margin-right: auto;
+.hero-h1 .hl { color: var(--amber); }
+.hero-p {
+  font-size: 1.05rem; color: var(--text2); line-height: 1.65;
+  max-width: 440px; margin-bottom: 2rem;
 }
+.hero-ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.btn-primary {
+  font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
+  font-size: 0.82rem; font-weight: 600;
+  background: var(--amber); color: var(--bg);
+  border: none; border-radius: 8px; padding: 0.65em 1.3em;
+  cursor: pointer; transition: opacity 0.15s; display: inline-flex; align-items: center; gap: 0.4em;
+}
+.btn-primary:hover { opacity: 0.88; text-decoration: none; color: var(--bg); }
+.btn-secondary {
+  font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
+  font-size: 0.82rem; color: var(--text2);
+  border: 1px solid var(--border); border-radius: 8px; padding: 0.65em 1.3em;
+  transition: border-color 0.15s, color 0.15s; background: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.4em;
+}
+.btn-secondary:hover { border-color: var(--amber); color: var(--amber); text-decoration: none; }
 
-/* ── Terminal Window ──────────────────────────────────────── */
-.term-wrap {
-  max-width: 680px;
-  margin: 0 auto 2.5rem;
-  position: relative;
-}
+/* ── Terminal ─────────────────────────────────────────────── */
 .term-window {
-  background: var(--term-bg);
-  border: 1px solid var(--term-border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow:
-    0 0 0 1px rgba(0,0,0,.3),
-    0 20px 60px rgba(0,0,0,.35),
-    0 4px 16px rgba(0,0,0,.2);
-  text-align: left;
+  background: var(--term-bg); border: 1px solid var(--term-border);
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.25), 0 24px 64px rgba(0,0,0,.3);
 }
 .term-titlebar {
-  display: flex; align-items: center;
-  padding: 10px 14px;
-  background: color-mix(in srgb, var(--term-bg) 60%, #fff 3%);
-  border-bottom: 1px solid var(--term-border);
-  gap: 7px;
+  display: flex; align-items: center; gap: 6px;
+  padding: 9px 13px; border-bottom: 1px solid var(--term-border);
+  background: color-mix(in srgb, var(--term-bg) 70%, #fff 5%);
 }
-.term-dot {
-  width: 12px; height: 12px; border-radius: 50%;
-}
-.dot-red   { background: #FF5F57; }
-.dot-amber { background: #FEBC2E; }
-.dot-green { background: #28C840; }
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.dot-r { background: #FF5F57; } .dot-a { background: #FEBC2E; } .dot-g { background: #28C840; }
 .term-title {
   flex: 1; text-align: center;
   font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
-  font-size: 0.7rem;
-  color: var(--term-dim);
+  font-size: 0.68rem; color: var(--term-dim); letter-spacing: 0.02em;
 }
 .term-body {
-  padding: 1.25rem 1.5rem 1.5rem;
+  padding: 1rem 1.3rem 1.4rem;
   font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
-  font-size: clamp(0.72rem, 1.8vw, 0.82rem);
-  line-height: 1.7;
-  color: var(--term-text);
-  min-height: 280px;
-  position: relative;
+  font-size: clamp(0.7rem, 1.6vw, 0.8rem); line-height: 1.75;
+  color: var(--term-text); min-height: 240px; position: relative;
 }
-.t-shell { color: var(--term-green); }
-.t-prompt { color: var(--term-amber); font-weight: 600; }
-.t-cmd    { color: var(--term-text); }
-.t-sys    { color: var(--term-dim); }
-.t-response { color: var(--term-text); opacity: 0.9; }
-.t-stat-key { color: var(--term-dim); }
-.t-stat-val { color: var(--term-amber); }
+.t-ps { color: var(--term-green); }
+.t-cmd { color: var(--term-text); }
+.t-kw { color: var(--term-amber); font-weight: 600; }
+.t-str { color: var(--term-green); }
+.t-cmt { color: var(--term-dim); }
+.t-out { color: var(--term-text); opacity: 0.85; }
+.t-dim { color: var(--term-dim); }
+.t-blue { color: var(--term-blue); }
 .cursor {
-  display: inline-block;
-  width: 0.55em; height: 1.1em;
-  background: var(--term-amber);
-  vertical-align: text-bottom;
-  animation: blink 1.1s step-end infinite;
-  margin-left: 1px;
+  display: inline-block; width: 0.5em; height: 1em;
+  background: var(--term-amber); vertical-align: text-bottom;
+  animation: blink 1.1s step-end infinite; margin-left: 1px;
 }
 @keyframes blink { 50% { opacity: 0; } }
-/* scanline overlay — very subtle */
 .term-body::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.04) 2px, rgba(0,0,0,.04) 4px);
-  pointer-events: none; border-radius: 0 0 var(--radius) var(--radius);
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.025) 2px, rgba(0,0,0,.025) 4px);
+  pointer-events: none;
 }
 
-/* ── Install bar ──────────────────────────────────────────── */
-.install-row {
-  display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;
-  margin-bottom: 1.5rem;
+/* ── Use cases ───────────────────────────────────────────── */
+#usecases { background: var(--bg2); }
+.use-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.use-card {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 1.25rem; transition: border-color 0.15s, box-shadow 0.15s;
 }
-.install-cmd {
-  display: flex; align-items: center; gap: 0.6rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.55em 1em;
+.use-card:hover { border-color: var(--amber-dim); box-shadow: 0 0 0 3px var(--amber-soft); }
+.use-icon {
   font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
-  font-size: 0.82rem;
-  color: var(--text);
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
-  position: relative;
+  font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 0.6rem;
 }
-.install-cmd:hover { border-color: var(--amber); }
-.install-cmd .copy-icon { color: var(--text3); font-size: 0.75rem; transition: color 0.15s; }
-.install-cmd:hover .copy-icon { color: var(--amber); }
-.install-cmd .copied {
-  position: absolute; top: -28px; left: 50%; transform: translateX(-50%);
-  background: var(--amber); color: #000;
-  font-size: 0.65rem; padding: 2px 8px; border-radius: 4px;
-  opacity: 0; pointer-events: none; white-space: nowrap;
-  transition: opacity 0.2s;
-}
-.install-cmd.did-copy .copied { opacity: 1; }
-.btn-github {
-  display: inline-flex; align-items: center; gap: 0.5em;
-  font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
-  font-size: 0.82rem;
-  color: var(--amber);
-  border: 1px solid var(--amber-dim);
-  border-radius: 8px;
-  padding: 0.55em 1.1em;
-  transition: background 0.15s;
-}
-.btn-github:hover { background: var(--amber-soft); text-decoration: none; }
+.uc-api    .use-icon { color: var(--amber); }
+.uc-chat   .use-icon { color: var(--green); }
+.uc-auto   .use-icon { color: var(--blue); }
+.uc-cli    .use-icon { color: var(--purple); }
+.use-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+.use-desc  { font-size: 0.85rem; color: var(--text2); line-height: 1.55; }
 
-/* ── Sections shared ─────────────────────────────────────── */
-section { padding: clamp(3rem, 8vw, 5.5rem) clamp(1.5rem, 5vw, 4rem); }
-section + section { border-top: 1px solid var(--border); }
-.section-label {
+/* ── Code block ──────────────────────────────────────────── */
+.code-block {
+  background: var(--term-bg); border: 1px solid var(--term-border);
+  border-radius: 8px; overflow-x: auto; margin-top: 1.5rem;
+}
+.code-block pre {
   font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--amber);
-  margin-bottom: 0.75rem;
+  font-size: clamp(0.72rem, 1.7vw, 0.82rem); line-height: 1.7;
+  color: var(--term-text); padding: 1.25rem 1.5rem;
+  white-space: pre;
 }
-.section-title {
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-  margin-bottom: 0.5rem;
-}
-.section-sub {
-  font-size: 1rem;
-  color: var(--text2);
-  max-width: 520px;
-  margin-bottom: 2.5rem;
-}
-
-/* fade-in on scroll */
-.fade-in { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
-.fade-in.visible { opacity: 1; transform: none; }
+.c-kw  { color: var(--term-amber); }
+.c-fn  { color: var(--term-blue); }
+.c-str { color: var(--term-green); }
+.c-cmt { color: var(--term-dim); }
+.c-ps  { color: var(--term-green); }
 
 /* ── Providers ───────────────────────────────────────────── */
-#providers { background: var(--bg2); }
-.provider-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 0.75rem;
-}
+.provider-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 0.65rem; }
 .provider-card {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1rem 1.1rem;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 0.9rem 1rem; transition: border-color 0.15s;
 }
-.provider-card:hover {
-  border-color: var(--amber-dim);
-  box-shadow: 0 0 0 3px var(--amber-soft);
-}
+.provider-card:hover { border-color: var(--amber-dim); }
 .provider-name {
   font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text);
-  margin-bottom: 0.5rem;
+  font-size: 0.82rem; font-weight: 600; margin-bottom: 0.4rem;
 }
 .badge {
-  display: inline-block;
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 4px;
+  display: inline-block; font-size: 0.6rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px;
 }
 .badge-free { background: var(--green-soft); color: var(--green); }
-.badge-cookies { background: var(--amber-soft); color: var(--amber); }
-.provider-note {
-  font-size: 0.75rem;
-  color: var(--text3);
-  margin-top: 0.3rem;
-}
+.badge-setup { background: var(--amber-soft); color: var(--amber); }
+.provider-note { font-size: 0.72rem; color: var(--text3); margin-top: 0.25rem; }
 
-/* ── Features ────────────────────────────────────────────── */
-.feature-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
-.feature-item { padding: 0; }
-.feature-icon {
+/* ── API methods table ───────────────────────────────────── */
+.methods-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+.methods-table th {
   font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
-  font-size: 0.72rem;
-  color: var(--amber);
-  margin-bottom: 0.6rem;
-  letter-spacing: 0.05em;
+  font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: left;
+  padding: 0.5rem 1rem; color: var(--text3); border-bottom: 1px solid var(--border);
 }
-.feature-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.3rem; }
-.feature-desc { font-size: 0.9rem; color: var(--text2); line-height: 1.55; }
+.methods-table td { padding: 0.65rem 1rem; font-size: 0.88rem; border-bottom: 1px solid var(--border); }
+.methods-table tr:last-child td { border-bottom: none; }
+.methods-table tr:hover td { background: var(--amber-soft); }
+.methods-table td:first-child {
+  font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
+  font-size: 0.8rem; font-weight: 600; color: var(--amber); white-space: nowrap;
+}
+.methods-table td:nth-child(2) {
+  font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
+  font-size: 0.75rem; color: var(--text3);
+}
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
 
-/* ── How it works ────────────────────────────────────────── */
-#how { background: var(--bg2); }
-.pipeline {
-  display: flex; align-items: center; gap: 0;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 2rem;
+/* ── Architecture pipeline ───────────────────────────────── */
+.arch-row {
+  display: flex; align-items: stretch; gap: 0; flex-wrap: wrap;
+  justify-content: center; margin-top: 2rem;
   font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
-  font-size: 0.82rem;
 }
-.pipe-node {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1.1rem 1.4rem;
-  text-align: center;
-  min-width: 160px;
+.arch-node {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 1.1rem 1.4rem; min-width: 170px; text-align: center;
 }
-.pipe-node-label {
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text3);
-  margin-bottom: 0.4rem;
-}
-.pipe-node-cmd {
-  color: var(--amber);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-.pipe-node-desc {
-  font-size: 0.72rem;
-  color: var(--text2);
-  margin-top: 0.3rem;
-  font-family: system-ui, sans-serif;
-}
-.pipe-arrow {
-  color: var(--text3);
-  padding: 0 0.6rem;
-  font-size: 1rem;
-  flex-shrink: 0;
-}
-@media (max-width: 600px) {
-  .pipeline { flex-direction: column; }
-  .pipe-arrow { transform: rotate(90deg); }
-}
+.arch-node-top { font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); margin-bottom: 0.35rem; }
+.arch-node-name { font-size: 0.88rem; font-weight: 700; color: var(--amber); }
+.arch-node-desc { font-family: system-ui, sans-serif; font-size: 0.75rem; color: var(--text2); margin-top: 0.3rem; line-height: 1.4; }
+.arch-arrow { color: var(--text3); padding: 0 0.75rem; font-size: 1.1rem; display: flex; align-items: center; }
+@media (max-width: 560px) { .arch-row { flex-direction: column; align-items: center; } .arch-arrow { transform: rotate(90deg); } }
 
-/* ── Big install ─────────────────────────────────────────── */
-#install {
-  text-align: center;
+/* ── Install section ─────────────────────────────────────── */
+#install { background: var(--bg2); }
+.install-cols {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
 }
-.big-install {
-  display: inline-flex; flex-direction: column; gap: 0.5rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.5rem 2rem;
+@media (max-width: 680px) { .install-cols { grid-template-columns: 1fr; } }
+.install-block {
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 1.25rem 1.4rem;
+}
+.install-block-title {
   font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
-  font-size: clamp(0.82rem, 2.2vw, 0.95rem);
-  text-align: left;
-  margin: 0 auto 2rem;
-  cursor: pointer;
-  transition: border-color 0.15s;
-  position: relative;
+  font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text3); margin-bottom: 0.75rem;
 }
-.big-install:hover { border-color: var(--amber-dim); }
-.big-install-line { display: flex; gap: 0.75rem; align-items: center; }
-.big-install-line .ps { color: var(--term-green); user-select: none; }
-.big-install-line .cmd { color: var(--text); }
-.big-install-comment { color: var(--text3); font-size: 0.78rem; margin-left: 1.5rem; }
-.big-install .copy-hint {
-  position: absolute; top: 0.5rem; right: 0.75rem;
-  font-size: 0.65rem; color: var(--text3); letter-spacing: 0.05em;
-  text-transform: uppercase;
+.install-line {
+  display: flex; align-items: center; gap: 0.6rem;
+  font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
+  font-size: 0.82rem; line-height: 1.8;
 }
-.big-install .copied {
-  position: absolute; top: 0.5rem; right: 0.75rem;
-  font-size: 0.65rem; color: var(--amber); letter-spacing: 0.05em;
-  text-transform: uppercase;
-  opacity: 0; transition: opacity 0.2s;
+.install-ps { color: var(--term-green); flex-shrink: 0; }
+.install-cmd { color: var(--text); }
+.install-cmt { color: var(--text3); font-size: 0.72rem; }
+.copy-btn {
+  margin-top: 1rem; display: block; width: 100%;
+  font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
+  font-size: 0.72rem; padding: 0.5em; border-radius: 6px;
+  background: var(--amber-soft); border: 1px solid var(--amber-dim);
+  color: var(--amber); cursor: pointer; transition: background 0.15s; position: relative;
 }
-.big-install.did-copy .copy-hint { opacity: 0; }
-.big-install.did-copy .copied { opacity: 1; }
-.install-note { font-size: 0.85rem; color: var(--text2); margin-bottom: 2rem; }
-.install-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.copy-btn:hover { background: var(--amber-dim); }
+.copy-btn .copied-msg { display: none; }
+.copy-btn.did-copy .default-msg { display: none; }
+.copy-btn.did-copy .copied-msg { display: inline; }
 
 /* ── Footer ──────────────────────────────────────────────── */
 footer {
@@ -455,20 +370,15 @@ footer {
 }
 .footer-logo {
   font-family: 'SF Mono','Cascadia Code','JetBrains Mono',Menlo,Consolas,monospace;
-  font-size: 0.82rem; color: var(--text2);
+  font-size: 0.85rem; font-weight: 700; color: var(--text2);
 }
-.footer-logo .dollar { color: var(--amber); }
+.footer-logo .accent { color: var(--amber); }
 .footer-links { display: flex; gap: 1.5rem; font-size: 0.82rem; color: var(--text2); flex-wrap: wrap; }
 .footer-links a { color: var(--text2); }
 .footer-links a:hover { color: var(--amber); }
-.footer-disclaimer {
-  width: 100%;
-  font-size: 0.75rem;
-  color: var(--text3);
-  border-top: 1px solid var(--border);
-  padding-top: 1rem;
-  margin-top: 0.5rem;
-  line-height: 1.5;
+.footer-legal {
+  width: 100%; font-size: 0.73rem; color: var(--text3);
+  border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 0.5rem; line-height: 1.55;
 }
 </style>
 </head>
@@ -476,168 +386,195 @@ footer {
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo mono"><span class="dollar">$</span> anycli</div>
+  <div class="nav-logo mono">Any<span class="accent">API</span></div>
   <div class="nav-right">
     <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">◑</button>
-    <a href="https://github.com/dheeraj7000/anycli" class="btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="#api" class="btn-ghost">API Docs</a>
+    <a href="https://github.com/dheeraj7000/anyapi" class="btn-ghost" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </nav>
 
 <!-- HERO -->
 <section id="hero">
-  <p class="hero-eyebrow">open source · mit license · no api key</p>
-  <h1 class="hero-tagline">Chat with any AI<br>from your terminal.</h1>
-  <p class="hero-sub">DeepSeek, ChatGPT, Gemini, and 6 more — free, via browser automation. No subscription, no tokens, no limits.</p>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow"><div class="eyebrow-dot"></div> Free · Self-hosted · Open source</div>
+      <h1 class="hero-h1">Your own<br><span class="hl">free AI API.</span><br>No key needed.</h1>
+      <p class="hero-p">
+        AnyAPI is a self-hosted API server backed by 9 free AI providers.
+        Start it once, call it from Python — build chatbots, automation, CLI tools, or anything that needs language AI.
+      </p>
+      <div class="hero-ctas">
+        <a href="#install" class="btn-primary">Get started →</a>
+        <a href="#api" class="btn-secondary">API reference</a>
+        <a href="https://github.com/dheeraj7000/anyapi" class="btn-secondary" target="_blank" rel="noopener">★ GitHub</a>
+      </div>
+    </div>
 
-  <div class="term-wrap">
     <div class="term-window">
       <div class="term-titlebar">
-        <div class="term-dot dot-red"></div>
-        <div class="term-dot dot-amber"></div>
-        <div class="term-dot dot-green"></div>
-        <span class="term-title">zsh — anycli</span>
+        <div class="dot dot-r"></div><div class="dot dot-a"></div><div class="dot dot-g"></div>
+        <span class="term-title">anyapi — python</span>
       </div>
       <div class="term-body" id="termBody"></div>
     </div>
   </div>
+</section>
 
-  <div class="install-row">
-    <div class="install-cmd" data-copy="pip install anycli" tabindex="0" role="button" aria-label="Copy install command">
-      <span class="copy-icon">⎘</span>
-      <span class="mono">pip install anycli</span>
-      <span class="copied">copied!</span>
+<!-- USE CASES -->
+<section id="usecases">
+  <div class="fade-in">
+    <p class="section-label">what you can build</p>
+    <h2 class="section-title">One API server. Endless use cases.</h2>
+    <p class="section-sub">Run it as a local service, call it from any Python process. The built-in CLI is just one example client.</p>
+    <div class="use-grid">
+      <div class="use-card uc-chat">
+        <div class="use-icon">// chatbot</div>
+        <h3 class="use-title">Telegram / Discord bots</h3>
+        <p class="use-desc">Wire your bot handler to <code>DaemonClient.send_request("ask", …)</code>. Free AI replies with no per-message cost.</p>
+      </div>
+      <div class="use-card uc-cli">
+        <div class="use-icon">// cli</div>
+        <h3 class="use-title">Domain-specific CLIs</h3>
+        <p class="use-desc">Build a code-review tool, a doc generator, a commit-message writer — your own prompt logic on top of the API.</p>
+      </div>
+      <div class="use-card uc-auto">
+        <div class="use-icon">// automation</div>
+        <h3 class="use-title">Scripts & pipelines</h3>
+        <p class="use-desc">Pipe <code>git diff</code>, file contents, or any text. Get structured AI output back in plain Python — no SDK boilerplate.</p>
+      </div>
+      <div class="use-card uc-api">
+        <div class="use-icon">// agent</div>
+        <h3 class="use-title">Agent pipelines</h3>
+        <p class="use-desc">Route requests across providers, compare outputs, chain reasoning steps — all over a stable local JSON-RPC interface.</p>
+      </div>
     </div>
-    <div class="install-cmd" data-copy="playwright install chromium" tabindex="0" role="button" aria-label="Copy playwright install command">
-      <span class="copy-icon">⎘</span>
-      <span class="mono">playwright install chromium</span>
-      <span class="copied">copied!</span>
+  </div>
+</section>
+
+<!-- QUICK CODE -->
+<section id="code">
+  <div class="fade-in">
+    <p class="section-label">integration</p>
+    <h2 class="section-title">Three lines to call it from Python.</h2>
+    <p class="section-sub">Import <code>DaemonClient</code>, point it at the socket, iterate events. That's the whole API surface.</p>
+    <div class="code-block">
+<pre><span class="c-kw">import</span> asyncio
+<span class="c-kw">from</span> anyapi.cli.client <span class="c-kw">import</span> <span class="c-fn">DaemonClient</span>
+<span class="c-kw">from</span> pathlib <span class="c-kw">import</span> Path
+
+<span class="c-kw">async def</span> <span class="c-fn">ask</span>(prompt: str, provider: str = <span class="c-str">"duckduckgo"</span>) -> str:
+    sock = Path.home() / <span class="c-str">f".local/share/anyapi/{provider}_daemon.sock"</span>
+    client = <span class="c-fn">DaemonClient</span>(sock)
+    reply = []
+    <span class="c-kw">async for</span> event <span class="c-kw">in</span> client.<span class="c-fn">send_request</span>(<span class="c-str">"ask"</span>, {<span class="c-str">"prompt"</span>: prompt}):
+        <span class="c-kw">if</span> event.event == <span class="c-str">"token"</span>:
+            reply.<span class="c-fn">append</span>(event.data)
+        <span class="c-kw">elif</span> event.event <span class="c-kw">in</span> (<span class="c-str">"done"</span>, <span class="c-str">"error"</span>):
+            <span class="c-kw">break</span>
+    <span class="c-kw">return</span> <span class="c-str">""</span>.<span class="c-fn">join</span>(reply)
+
+<span class="c-cmt"># Summarise a file, review a diff, answer a question…</span>
+answer = asyncio.<span class="c-fn">run</span>(<span class="c-fn">ask</span>(<span class="c-str">"Explain this diff: "</span> + open(<span class="c-str">"changes.diff"</span>).<span class="c-fn">read</span>()))
+<span class="c-fn">print</span>(answer)</pre>
     </div>
-    <a href="https://github.com/dheeraj7000/anycli" class="btn-github" target="_blank" rel="noopener">
-      ★ Star on GitHub
-    </a>
+
+    <div class="code-block" style="margin-top:1rem;">
+<pre><span class="c-cmt"># Or pipe it from the shell — the built-in CLI is just another client</span>
+<span class="c-ps">$</span> git diff HEAD~1 | anyapi <span class="c-str">"Review this diff for bugs"</span>
+<span class="c-ps">$</span> cat main.py | anyapi <span class="c-str">"Summarise what this does"</span>
+<span class="c-ps">$</span> anyapi <span class="c-str">"Generate a commit message for: feature/auth-refactor"</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- API REFERENCE -->
+<section id="api">
+  <div class="fade-in">
+    <p class="section-label">api reference</p>
+    <h2 class="section-title">JSON-RPC over a Unix socket.</h2>
+    <p class="section-sub">The daemon listens on <code>~/.local/share/anyapi/&lt;provider&gt;_daemon.sock</code>. Send a newline-delimited JSON request; receive a stream of events.</p>
+
+    <div class="code-block">
+<pre><span class="c-cmt">// Request</span>
+{<span class="c-str">"id"</span>: <span class="c-str">"uuid"</span>, <span class="c-str">"method"</span>: <span class="c-str">"ask"</span>, <span class="c-str">"params"</span>: {<span class="c-str">"prompt"</span>: <span class="c-str">"Hello!"</span>}}
+
+<span class="c-cmt">// Response stream</span>
+{<span class="c-str">"id"</span>: <span class="c-str">"uuid"</span>, <span class="c-str">"event"</span>: <span class="c-str">"status"</span>, <span class="c-str">"data"</span>: {<span class="c-str">"stage"</span>: <span class="c-str">"typing"</span>}}
+{<span class="c-str">"id"</span>: <span class="c-str">"uuid"</span>, <span class="c-str">"event"</span>: <span class="c-str">"token"</span>,  <span class="c-str">"data"</span>: <span class="c-str">"Hello"</span>}
+{<span class="c-str">"id"</span>: <span class="c-str">"uuid"</span>, <span class="c-str">"event"</span>: <span class="c-str">"token"</span>,  <span class="c-str">"data"</span>: <span class="c-str">" there"</span>}
+{<span class="c-str">"id"</span>: <span class="c-str">"uuid"</span>, <span class="c-str">"event"</span>: <span class="c-str">"done"</span>,   <span class="c-str">"data"</span>: {<span class="c-str">"text"</span>: <span class="c-str">"Hello there"</span>, <span class="c-str">"chars"</span>: 11}}</pre>
+    </div>
+
+    <div class="table-wrap" style="margin-top:1.5rem;">
+      <table class="methods-table">
+        <thead><tr><th>Method</th><th>Params</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>ask</td><td>prompt: str</td><td>Send a prompt — streams token events, then done</td></tr>
+          <tr><td>new_chat</td><td>—</td><td>Start a fresh conversation in the browser</td></tr>
+          <tr><td>save_conversation</td><td>name?: str</td><td>Save the current conversation to disk</td></tr>
+          <tr><td>load_conversation</td><td>id: str</td><td>Load a saved conversation (prefix match)</td></tr>
+          <tr><td>list_conversations</td><td>—</td><td>List all saved conversations</td></tr>
+          <tr><td>current_conversation</td><td>—</td><td>Return full turn history for the active conversation</td></tr>
+          <tr><td>stats</td><td>—</td><td>Rate-limit counters and session info</td></tr>
+          <tr><td>health</td><td>—</td><td>Browser and provider health check</td></tr>
+          <tr><td>reload_auth</td><td>—</td><td>Re-inject cookies without restarting the daemon</td></tr>
+          <tr><td>shutdown</td><td>—</td><td>Gracefully shut down the daemon</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
 <!-- PROVIDERS -->
-<section id="providers">
+<section id="providers" style="background:var(--bg2);">
   <div class="fade-in">
     <p class="section-label">providers</p>
-    <h2 class="section-title">5 providers need zero setup.</h2>
-    <p class="section-sub">Start chatting in under a minute with DuckDuckGo or Copilot — no accounts, no exports, no configuration.</p>
+    <h2 class="section-title">9 providers. 5 work instantly.</h2>
+    <p class="section-sub">No accounts, no API keys, no setup — for the five instant providers. DeepSeek, ChatGPT, Gemini, and Qwen need a one-time cookie export (~5 min).</p>
     <div class="provider-grid">
-      <div class="provider-card">
-        <div class="provider-name">duckduckgo</div>
-        <span class="badge badge-free">Instant</span>
-        <p class="provider-note">Fastest zero-setup option</p>
-      </div>
-      <div class="provider-card">
-        <div class="provider-name">copilot</div>
-        <span class="badge badge-free">Instant</span>
-        <p class="provider-note">Microsoft Copilot, limited mode</p>
-      </div>
-      <div class="provider-card">
-        <div class="provider-name">huggingchat</div>
-        <span class="badge badge-free">Instant</span>
-        <p class="provider-note">Open-source models from HuggingFace</p>
-      </div>
-      <div class="provider-card">
-        <div class="provider-name">perplexity</div>
-        <span class="badge badge-free">Instant</span>
-        <p class="provider-note">Web-search augmented answers</p>
-      </div>
-      <div class="provider-card">
-        <div class="provider-name">you</div>
-        <span class="badge badge-free">Instant</span>
-        <p class="provider-note">You.com AI chat</p>
-      </div>
-      <div class="provider-card">
-        <div class="provider-name">deepseek</div>
-        <span class="badge badge-cookies">5 min setup</span>
-        <p class="provider-note">Best free reasoning model</p>
-      </div>
-      <div class="provider-card">
-        <div class="provider-name">chatgpt</div>
-        <span class="badge badge-cookies">5 min setup</span>
-        <p class="provider-note">OpenAI ChatGPT</p>
-      </div>
-      <div class="provider-card">
-        <div class="provider-name">gemini</div>
-        <span class="badge badge-cookies">5 min setup</span>
-        <p class="provider-note">Google Gemini</p>
-      </div>
-      <div class="provider-card">
-        <div class="provider-name">qwen</div>
-        <span class="badge badge-cookies">5 min setup</span>
-        <p class="provider-note">Alibaba Qwen</p>
-      </div>
+      <div class="provider-card"><div class="provider-name">duckduckgo</div><span class="badge badge-free">Instant</span><p class="provider-note">Zero setup, zero login</p></div>
+      <div class="provider-card"><div class="provider-name">copilot</div><span class="badge badge-free">Instant</span><p class="provider-note">Microsoft Copilot</p></div>
+      <div class="provider-card"><div class="provider-name">huggingchat</div><span class="badge badge-free">Instant</span><p class="provider-note">Open-source models</p></div>
+      <div class="provider-card"><div class="provider-name">perplexity</div><span class="badge badge-free">Instant</span><p class="provider-note">Web-search grounded</p></div>
+      <div class="provider-card"><div class="provider-name">you</div><span class="badge badge-free">Instant</span><p class="provider-note">You.com chat</p></div>
+      <div class="provider-card"><div class="provider-name">deepseek</div><span class="badge badge-setup">5 min setup</span><p class="provider-note">Best free reasoning</p></div>
+      <div class="provider-card"><div class="provider-name">chatgpt</div><span class="badge badge-setup">5 min setup</span><p class="provider-note">OpenAI GPT-4o</p></div>
+      <div class="provider-card"><div class="provider-name">gemini</div><span class="badge badge-setup">5 min setup</span><p class="provider-note">Google Gemini</p></div>
+      <div class="provider-card"><div class="provider-name">qwen</div><span class="badge badge-setup">5 min setup</span><p class="provider-note">Alibaba Qwen</p></div>
     </div>
   </div>
 </section>
 
-<!-- FEATURES -->
-<section id="features">
-  <div class="fade-in">
-    <p class="section-label">features</p>
-    <h2 class="section-title">Built for the way developers actually work.</h2>
-    <p class="section-sub">Not a wrapper. A persistent browser daemon that stays alive between queries, with a full REPL on top.</p>
-    <div class="feature-list">
-      <div class="feature-item">
-        <div class="feature-icon">// fast</div>
-        <h3 class="feature-title">No cold start</h3>
-        <p class="feature-desc">The daemon keeps Chromium alive between queries. Your first message lands in ~200ms, not 5 seconds.</p>
-      </div>
-      <div class="feature-item">
-        <div class="feature-icon">// context</div>
-        <h3 class="feature-title">Inline your code</h3>
-        <p class="feature-desc">Reference files directly in any prompt with <code class="mono">@path/to/file.py</code>. Globs work. Content is injected as fenced code blocks before your message.</p>
-      </div>
-      <div class="feature-item">
-        <div class="feature-icon">// unix</div>
-        <h3 class="feature-title">Pipe it like anything else</h3>
-        <p class="feature-desc"><code class="mono">git diff | anycli "review this"</code> — one-shot mode returns clean text to stdout, no REPL chrome.</p>
-      </div>
-      <div class="feature-item">
-        <div class="feature-icon">// rate</div>
-        <h3 class="feature-title">Built-in rate limiting</h3>
-        <p class="feature-desc">Four-layer rate control — hourly bucket, daily budget, burst cap, exponential backoff — keeps you under the radar.</p>
-      </div>
-      <div class="feature-item">
-        <div class="feature-icon">// memory</div>
-        <h3 class="feature-title">Save conversations</h3>
-        <p class="feature-desc"><code class="mono">/save</code>, <code class="mono">/list</code>, <code class="mono">/load</code> — persistent conversation history with browser URL restoration.</p>
-      </div>
-      <div class="feature-item">
-        <div class="feature-icon">// switch</div>
-        <h3 class="feature-title">Swap providers instantly</h3>
-        <p class="feature-desc">Each provider runs its own daemon. Switch with <code class="mono">--provider gemini</code>. Same IPC protocol, same commands, different model.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section id="how">
+<!-- ARCHITECTURE -->
+<section id="arch">
   <div class="fade-in">
     <p class="section-label">architecture</p>
-    <h2 class="section-title">Daemon keeps the browser alive.<br>Client stays lightweight.</h2>
-    <p class="section-sub">Two processes, one Unix socket. Multiple clients can share a single daemon.</p>
-    <div class="pipeline">
-      <div class="pipe-node">
-        <div class="pipe-node-label">start once</div>
-        <div class="pipe-node-cmd">anycli-daemon</div>
-        <div class="pipe-node-desc">Playwright · Chromium<br>rate limiter · auth</div>
+    <h2 class="section-title">Daemon stays up. Clients are cheap.</h2>
+    <p class="section-sub">Start one daemon per provider. Connect as many clients as you like — your Python script, a bot, a REPL — all sharing the same browser session.</p>
+    <div class="arch-row">
+      <div class="arch-node">
+        <div class="arch-node-top">your code</div>
+        <div class="arch-node-name">DaemonClient</div>
+        <div class="arch-node-desc">Python · bot handler<br>shell script · anything</div>
       </div>
-      <div class="pipe-arrow">→</div>
-      <div class="pipe-node">
-        <div class="pipe-node-label">unix socket</div>
-        <div class="pipe-node-cmd">JSON-RPC</div>
-        <div class="pipe-node-desc">~/.local/share/anycli/<br>provider_daemon.sock</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">
+        <div class="arch-node-top">transport</div>
+        <div class="arch-node-name">Unix socket</div>
+        <div class="arch-node-desc">JSON-RPC · streaming<br>owner-only permissions</div>
       </div>
-      <div class="pipe-arrow">→</div>
-      <div class="pipe-node">
-        <div class="pipe-node-label">any time</div>
-        <div class="pipe-node-cmd">anycli</div>
-        <div class="pipe-node-desc">REPL · one-shot<br>prompt_toolkit · rich</div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">
+        <div class="arch-node-top">api server</div>
+        <div class="arch-node-name">anyapi-daemon</div>
+        <div class="arch-node-desc">Playwright · Chromium<br>rate limiter · auth</div>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-node">
+        <div class="arch-node-top">provider</div>
+        <div class="arch-node-name">AI web UI</div>
+        <div class="arch-node-desc">DeepSeek · ChatGPT<br>Gemini · 6 more</div>
       </div>
     </div>
   </div>
@@ -645,237 +582,166 @@ footer {
 
 <!-- INSTALL -->
 <section id="install">
-  <div class="fade-in">
+  <div class="fade-in centered">
     <p class="section-label">get started</p>
-    <h2 class="section-title">Two commands.</h2>
-    <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:center;">No accounts. No API keys. No <code class="mono">.env</code> files.<br>Requires Python 3.10+ and ~150 MB for the Chromium download.</p>
+    <h2 class="section-title">Two commands to your first API call.</h2>
+    <p class="section-sub">No accounts. No keys. No <code>.env</code> file. Requires Python 3.10+ and ~150 MB for the Chromium download.</p>
 
-    <div class="big-install" id="bigInstall" tabindex="0" role="button" aria-label="Copy install commands">
-      <span class="copy-hint">click to copy</span>
-      <span class="copied">copied!</span>
-      <div class="big-install-line">
-        <span class="ps">$</span>
-        <span class="cmd">pip install anycli</span>
+    <div class="install-cols" style="max-width:780px;margin:0 auto;">
+      <div class="install-block">
+        <div class="install-block-title">1. Install</div>
+        <div class="install-line"><span class="install-ps">$</span><span class="install-cmd">pip install anyapi</span></div>
+        <div class="install-line"><span class="install-ps">$</span><span class="install-cmd">playwright install chromium</span><span class="install-cmt"> # once</span></div>
+        <button class="copy-btn" data-copy="pip install anyapi&#10;playwright install chromium" aria-label="Copy install commands">
+          <span class="default-msg">⎘ copy</span><span class="copied-msg">✓ copied!</span>
+        </button>
       </div>
-      <div class="big-install-line">
-        <span class="ps">$</span>
-        <span class="cmd">playwright install chromium</span>
-        <span class="big-install-comment"># one-time</span>
-      </div>
-      <div class="big-install-line" style="margin-top:0.5rem;">
-        <span class="ps">$</span>
-        <span class="cmd">anycli-daemon --provider duckduckgo</span>
-        <span class="big-install-comment"># terminal 1</span>
-      </div>
-      <div class="big-install-line">
-        <span class="ps">$</span>
-        <span class="cmd">anycli --provider duckduckgo</span>
-        <span class="big-install-comment"># terminal 2</span>
+      <div class="install-block">
+        <div class="install-block-title">2. Start & call</div>
+        <div class="install-line"><span class="install-ps">$</span><span class="install-cmd">anyapi-daemon --provider duckduckgo</span></div>
+        <div class="install-line" style="margin-top:0.3rem;"><span class="install-ps">#</span><span class="install-cmd" style="color:var(--text3)"> then from Python or shell:</span></div>
+        <div class="install-line"><span class="install-ps">$</span><span class="install-cmd">anyapi "Hello, world!"</span></div>
+        <button class="copy-btn" data-copy="anyapi-daemon --provider duckduckgo" aria-label="Copy daemon command">
+          <span class="default-msg">⎘ copy daemon command</span><span class="copied-msg">✓ copied!</span>
+        </button>
       </div>
     </div>
 
-    <p class="install-note">Need DeepSeek or ChatGPT? <a href="https://github.com/dheeraj7000/anycli#credential-setup-for-deepseek-chatgpt-gemini-qwen">5-minute cookie setup →</a></p>
-
-    <div class="install-links">
-      <a href="https://github.com/dheeraj7000/anycli" class="btn-github" target="_blank" rel="noopener">★ Star on GitHub</a>
-      <a href="https://github.com/dheeraj7000/anycli/issues" class="btn-ghost" target="_blank" rel="noopener">Report an issue</a>
-      <a href="https://github.com/dheeraj7000/anycli/blob/main/CONTRIBUTING.md" class="btn-ghost" target="_blank" rel="noopener">Add a provider</a>
+    <div style="margin-top:2rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+      <a href="https://github.com/dheeraj7000/anyapi" class="btn-primary" target="_blank" rel="noopener">★ Star on GitHub</a>
+      <a href="https://github.com/dheeraj7000/anyapi/blob/main/README.md" class="btn-secondary" target="_blank" rel="noopener">Full docs</a>
+      <a href="https://github.com/dheeraj7000/anyapi/blob/main/CONTRIBUTING.md" class="btn-secondary" target="_blank" rel="noopener">Add a provider</a>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-logo mono"><span class="dollar">$</span> anycli</div>
+  <div class="footer-logo mono">Any<span class="accent">API</span></div>
   <div class="footer-links">
-    <a href="https://github.com/dheeraj7000/anycli" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://github.com/dheeraj7000/anycli/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
-    <a href="https://github.com/dheeraj7000/anycli/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+    <a href="https://github.com/dheeraj7000/anyapi" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/dheeraj7000/anyapi/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+    <a href="https://github.com/dheeraj7000/anyapi/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+    <a href="https://github.com/dheeraj7000/anyapi/issues" target="_blank" rel="noopener">Issues</a>
   </div>
-  <p class="footer-disclaimer">
-    AnyCLI automates web interfaces without using official APIs. Use may violate provider Terms of Service.
+  <p class="footer-legal">
+    AnyAPI automates web interfaces without using official APIs. Use may violate provider Terms of Service.
     Intended for personal experimentation only. Use responsibly and at your own risk.
   </p>
 </footer>
 
 <script>
-/* ── Theme toggle ──────────────────────────────────────── */
+/* ── Theme ──────────────────────────────────────────────── */
 const root = document.documentElement;
-const btn = document.getElementById('themeBtn');
-const saved = localStorage.getItem('anycli-theme');
+const saved = localStorage.getItem('anyapi-theme');
 if (saved) root.dataset.theme = saved;
-btn.addEventListener('click', () => {
+document.getElementById('themeBtn').addEventListener('click', () => {
   const isDark = getComputedStyle(root).getPropertyValue('--bg').trim().startsWith('#0');
   const next = isDark ? 'light' : 'dark';
   root.dataset.theme = next;
-  localStorage.setItem('anycli-theme', next);
+  localStorage.setItem('anyapi-theme', next);
 });
 
 /* ── Terminal animation ─────────────────────────────────── */
 const tb = document.getElementById('termBody');
-
-const SCRIPT = [
-  { t: 'shell-prompt', pre: 600 },
-  { t: 'type', text: 'anycli --provider duckduckgo', cls: 't-cmd', delay: 68, pre: 0 },
-  { t: 'enter', pre: 120 },
-  { t: 'line', html: '<span class="t-sys">AnyCLI — Duckduckgo &nbsp;·&nbsp; /help for commands</span>', pre: 180 },
-  { t: 'blank', pre: 80 },
-  { t: 'repl-prompt', pre: 500 },
-  { t: 'type', text: 'Explain async/await in one paragraph', cls: 't-cmd', delay: 60, pre: 0 },
-  { t: 'enter', pre: 90 },
-  { t: 'blank', pre: 900 },
-  { t: 'lines', lines: [
-    '  async/await lets a single thread handle many tasks by yielding',
-    '  control during I/O waits instead of blocking. You write code that',
-    '  reads sequentially, but the event loop runs other coroutines while',
-    '  one is paused. The result: network-heavy code that scales without',
-    '  threads or callbacks.'
-  ], cls: 't-response', delay: 11, pre: 0 },
-  { t: 'blank', pre: 120 },
-  { t: 'repl-prompt', pre: 600 },
-  { t: 'type', text: '/stats', cls: 't-cmd', delay: 75, pre: 0 },
-  { t: 'enter', pre: 100 },
-  { t: 'stats', pre: 160 },
-  { t: 'blank', pre: 80 },
-  { t: 'final-prompt', pre: 200 },
-];
-
-let col = document.createElement('span'); // current line collector
 let currentLine = null;
+let cursorEl = null;
 
 function newLine() {
-  if (currentLine) tb.appendChild(currentLine);
   currentLine = document.createElement('div');
-  col = document.createElement('span');
-  currentLine.appendChild(col);
+  tb.appendChild(currentLine);
   return currentLine;
 }
-
-function appendToLine(html, cls) {
+function addSpan(text, cls) {
   const s = document.createElement('span');
   if (cls) s.className = cls;
-  s.innerHTML = html;
+  s.textContent = text;
   currentLine.appendChild(s);
+  return s;
 }
-
-let cursor = null;
-function showCursor(parent) {
-  if (cursor) cursor.remove();
-  cursor = document.createElement('span');
-  cursor.className = 'cursor';
-  parent.appendChild(cursor);
+function showCursor() {
+  if (cursorEl) cursorEl.remove();
+  cursorEl = document.createElement('span');
+  cursorEl.className = 'cursor';
+  currentLine.appendChild(cursorEl);
 }
+function hideCursor() { if (cursorEl) { cursorEl.remove(); cursorEl = null; } }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-async function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
-
-async function typeText(text, cls, delay) {
-  const span = document.createElement('span');
-  if (cls) span.className = cls;
-  currentLine.appendChild(span);
-  showCursor(currentLine);
+async function typeInto(span, text, delay = 65) {
   for (const ch of text) {
     span.textContent += ch;
-    await sleep(delay + (Math.random() * delay * 0.4 - delay * 0.2));
+    await sleep(delay + (Math.random() * 20 - 10));
   }
 }
 
-async function run() {
-  newLine(); tb.appendChild(currentLine);
-  showCursor(currentLine);
+async function runTerminal() {
+  // Line 1: import
+  newLine(); addSpan('>>> ', 't-ps'); showCursor();
+  await sleep(500);
+  const imp = addSpan('', 't-kw'); hideCursor(); cursorEl = null; currentLine.appendChild(document.createElement('span')); showCursor();
+  await typeInto(imp, 'import asyncio', 55);
 
-  for (const step of SCRIPT) {
-    await sleep(step.pre || 0);
+  newLine(); addSpan('>>> ', 't-ps');
+  const imp2 = addSpan('', 't-cmd'); showCursor();
+  await typeInto(imp2, 'from anyapi.cli.client import DaemonClient', 45);
+  hideCursor();
 
-    if (step.t === 'shell-prompt') {
-      appendToLine('<span class="t-shell">$ </span>', '');
-      showCursor(currentLine);
-    }
-    else if (step.t === 'repl-prompt') {
-      newLine(); tb.appendChild(currentLine);
-      appendToLine('<span class="t-prompt">› </span>', '');
-      showCursor(currentLine);
-    }
-    else if (step.t === 'type') {
-      await typeText(step.text, step.cls, step.delay);
-    }
-    else if (step.t === 'enter') {
-      if (cursor) cursor.remove(); cursor = null;
-      newLine(); tb.appendChild(currentLine);
-    }
-    else if (step.t === 'blank') {
-      newLine(); tb.appendChild(currentLine);
-    }
-    else if (step.t === 'line') {
-      newLine(); tb.appendChild(currentLine);
-      appendToLine(step.html, '');
-      newLine(); tb.appendChild(currentLine);
-    }
-    else if (step.t === 'lines') {
-      for (const line of step.lines) {
-        newLine(); tb.appendChild(currentLine);
-        const span = document.createElement('span');
-        if (step.cls) span.className = step.cls;
-        currentLine.appendChild(span);
-        showCursor(currentLine);
-        for (const ch of line) {
-          span.textContent += ch;
-          await sleep(step.delay);
-        }
-      }
-      newLine(); tb.appendChild(currentLine);
-    }
-    else if (step.t === 'stats') {
-      newLine(); tb.appendChild(currentLine);
-      appendToLine(
-        '  <span class="t-stat-key">Hour</span> <span class="t-stat-val">58/60</span>' +
-        '  &nbsp;<span class="t-stat-key">Day</span> <span class="t-stat-val">298/300</span>' +
-        '  &nbsp;<span class="t-stat-key">Burst</span> <span class="t-stat-val">2/5</span>' +
-        '  &nbsp;<span class="t-stat-key">Backoff</span> <span class="t-stat-val">0s</span>',
-        ''
-      );
-      newLine(); tb.appendChild(currentLine);
-    }
-    else if (step.t === 'final-prompt') {
-      newLine(); tb.appendChild(currentLine);
-      appendToLine('<span class="t-prompt">› </span>', '');
-      showCursor(currentLine);
-    }
+  newLine(); newLine(); addSpan('>>> ', 't-ps');
+  const defineSpan = addSpan('', 't-kw'); showCursor();
+  await sleep(350);
+  await typeInto(defineSpan, 'async def ask(prompt): ...', 52);
+  hideCursor();
+
+  await sleep(500);
+  newLine(); addSpan('>>> ', 't-ps');
+  const callSpan = addSpan('', 't-cmd'); showCursor();
+  await typeInto(callSpan, 'asyncio.run(ask("Summarise main.py"))', 60);
+  hideCursor();
+
+  await sleep(1100);
+  newLine(); addSpan('', 't-dim');
+  await sleep(120);
+  newLine();
+  const outLines = [
+    'main.py defines a FastAPI application with three route',
+    'handlers: GET /health, POST /ask, and POST /stream.',
+    'The /ask endpoint delegates to the DaemonClient and',
+    'returns the full response; /stream yields token events.'
+  ];
+  for (const line of outLines) {
+    newLine();
+    const s = addSpan('', 't-out'); showCursor();
+    await typeInto(s, '  ' + line, 9);
+    hideCursor();
   }
+
+  await sleep(300);
+  newLine(); newLine(); addSpan('>>> ', 't-ps'); showCursor();
 }
 
-run();
+runTerminal();
 
-/* ── Copy to clipboard ──────────────────────────────────── */
+/* ── Copy buttons ───────────────────────────────────────── */
 function copyText(text, el) {
   navigator.clipboard.writeText(text).catch(() => {
     const ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
     document.body.appendChild(ta); ta.select();
     document.execCommand('copy'); document.body.removeChild(ta);
   });
   el.classList.add('did-copy');
   setTimeout(() => el.classList.remove('did-copy'), 1800);
 }
-
 document.querySelectorAll('[data-copy]').forEach(el => {
   el.addEventListener('click', () => copyText(el.dataset.copy, el));
-  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') copyText(el.dataset.copy, el); });
 });
 
-const bigInstall = document.getElementById('bigInstall');
-bigInstall.addEventListener('click', () => {
-  copyText('pip install anycli\nplaywright install chromium\nanycli-daemon --provider duckduckgo\nanycli --provider duckduckgo', bigInstall);
-});
-bigInstall.addEventListener('keydown', e => {
-  if (e.key === 'Enter' || e.key === ' ') copyText('pip install anycli\nplaywright install chromium', bigInstall);
-});
-
-/* ── Scroll fade-in ─────────────────────────────────────── */
+/* ── Scroll fade ────────────────────────────────────────── */
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-}, { threshold: 0.12 });
+}, { threshold: 0.1 });
 document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
 </script>
-
 </body>
 </html>

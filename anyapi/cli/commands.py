@@ -153,8 +153,8 @@ Slash commands:
 Providers (no credentials needed):  duckduckgo, copilot, huggingchat, perplexity, you
 Providers (credentials required):   deepseek, chatgpt, gemini, qwen
 
-Start daemon:    anycli-daemon --provider <name>
-Connect client:  anycli --provider <name>
+Start API server: anyapi-daemon --provider <name>
+Connect client:   anyapi --provider <name>
 """
 
 
@@ -164,15 +164,15 @@ To set up or refresh credentials for your provider:
   1. Log in to the provider's web chat in your browser.
   2. Install the Cookie-Editor extension and use Export -> JSON.
   3. Save the exported JSON to:
-       ~/.local/share/anycli/providers/<provider>/cookies.json
+       ~/.local/share/anyapi/providers/<provider>/cookies.json
   4. For providers that need localStorage (deepseek, qwen):
        Open DevTools Console and run: copy(JSON.stringify(localStorage))
        Save the result to:
-       ~/.local/share/anycli/providers/<provider>/localstorage.json
+       ~/.local/share/anyapi/providers/<provider>/localstorage.json
   5. Lock down the file permissions:
-       chmod 600 ~/.local/share/anycli/providers/<provider>/*.json
-  6. Run /health to verify. If it still fails, restart the daemon.
+       chmod 600 ~/.local/share/anyapi/providers/<provider>/*.json
+  6. Run /health to verify. If it still fails, restart the API server.
 
 No-login providers (duckduckgo, huggingchat, copilot, perplexity, you):
-  These work without any credentials — just start the daemon.
+  These work without any credentials — just start the API server.
 """

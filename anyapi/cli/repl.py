@@ -16,12 +16,12 @@ from rich.markdown import Markdown
 from rich.panel import Panel
 from rich.text import Text
 
-from anycli.cli.client import DaemonClient
-from anycli.cli.commands import (
+from anyapi.cli.client import DaemonClient
+from anyapi.cli.commands import (
     AUTH_HELP, HELP_TEXT, ParsedInput,
     expand_at_references, parse_input,
 )
-from anycli.cli.render import StreamRenderer
+from anyapi.cli.render import StreamRenderer
 
 
 SLASH_COMMANDS = [
@@ -59,7 +59,7 @@ class Repl:
         self.client = client
         self.console = console or Console()
         self.provider_name = provider_name
-        history_path = history_path or Path.home() / ".local/share/anycli/history"
+        history_path = history_path or Path.home() / ".local/share/anyapi/history"
         history_path.parent.mkdir(parents=True, exist_ok=True)
         kb = KeyBindings()
 
@@ -185,7 +185,7 @@ class Repl:
         self.console.print(
             Panel(
                 Text.from_markup(
-                    f"[bold]AnyCLI[/bold] — [cyan]{display_name}[/cyan]\n"
+                    f"[bold]AnyCLI API Client[/bold] — [cyan]{display_name}[/cyan]\n"
                     "Type a prompt, or /help for commands. Ctrl-D to exit.\n"
                     "[dim]@path/to/file inlines a file. /stats for rate budget.[/dim]"
                 ),

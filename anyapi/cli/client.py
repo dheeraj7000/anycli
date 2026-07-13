@@ -4,7 +4,7 @@ import logging
 from pathlib import Path
 from typing import AsyncIterator
 
-from anycli.shared.protocol import Request, ResponseEvent
+from anyapi.shared.protocol import Request, ResponseEvent
 
 logger = logging.getLogger(__name__)
 

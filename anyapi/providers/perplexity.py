@@ -4,7 +4,7 @@ Free tier with search-augmented answers.
 """
 import asyncio
 
-from anycli.providers.base import ChatProvider, ProviderConfig
+from anyapi.providers.base import ChatProvider, ProviderConfig
 
 
 class PerplexityProvider(ChatProvider):

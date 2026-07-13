@@ -17,7 +17,7 @@ from playwright.async_api import (
     TimeoutError as PWTimeout,
 )
 
-from anycli.shared.errors import (
+from anyapi.shared.errors import (
     DaemonError,
     CAPTCHA,
     NETWORK,
@@ -92,7 +92,7 @@ class ChatProvider(ABC):
         if config.debug_dir:
             self.debug_dir = config.debug_dir
         else:
-            self.debug_dir = Path.home() / ".local" / "share" / "anycli" / "debug"
+            self.debug_dir = Path.home() / ".local" / "share" / "anyapi" / "debug"
         self.debug_dir.mkdir(parents=True, exist_ok=True)
         try:
             self.debug_dir.chmod(0o700)

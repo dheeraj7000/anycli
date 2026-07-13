@@ -4,11 +4,11 @@ import logging
 import os
 from pathlib import Path
 
-from anycli.daemon.ratelimit import Limiter
-from anycli.daemon.conversation import ConversationManager, Turn
-from anycli.providers.base import ChatProvider
-from anycli.shared.protocol import Request, ResponseEvent
-from anycli.shared.errors import DaemonError, INTERNAL, RATE_LIMITED
+from anyapi.daemon.ratelimit import Limiter
+from anyapi.daemon.conversation import ConversationManager, Turn
+from anyapi.providers.base import ChatProvider
+from anyapi.shared.protocol import Request, ResponseEvent
+from anyapi.shared.errors import DaemonError, INTERNAL, RATE_LIMITED
 
 logger = logging.getLogger(__name__)
 

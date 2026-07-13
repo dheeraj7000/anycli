@@ -10,11 +10,11 @@ import os
 import sys
 from pathlib import Path
 
-from anycli.cli.client import DaemonClient
-from anycli.cli.commands import expand_at_references, parse_input, AT_RE
+from anyapi.cli.client import DaemonClient
+from anyapi.cli.commands import expand_at_references, parse_input, AT_RE
 
 
-_DEFAULT_SOCKET = Path.home() / ".local" / "share" / "anycli" / "deepseek_daemon.sock"
+_DEFAULT_SOCKET = Path.home() / ".local" / "share" / "anyapi" / "deepseek_daemon.sock"
 SOCKET = Path(os.environ.get("ANYCLI_SOCKET", str(_DEFAULT_SOCKET)))
 
 
@@ -155,7 +155,7 @@ async def main():
 
     if not SOCKET.exists():
         print(f"\nSkipping daemon tests (socket not found: {SOCKET})")
-        print("Start a daemon first:  anycli-daemon --provider deepseek")
+        print("Start a daemon first:  anyapi-daemon --provider deepseek")
         return
 
     print("\n=== daemon integration ===")

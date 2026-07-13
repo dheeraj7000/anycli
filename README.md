@@ -1,24 +1,27 @@
-# AnyCLI
+# AnyAPI — Self-Hosted AI API Server
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Playwright](https://img.shields.io/badge/powered%20by-Playwright-45ba4b)](https://playwright.dev/)
+[![GitHub Pages](https://img.shields.io/badge/website-live-green)](https://dheeraj7000.github.io/anyapi/)
 
-> **Chat with ChatGPT, DeepSeek, Gemini, and 6 more AI services — straight from your terminal. No API key. No credit card. No limits.**
+> **Run a local API server that gives you free access to 9 AI providers — no API key, no billing, no rate-limit surprises. Build chatbots, CLIs, scripts, and automations on top of it.**
 
-```
-$ anycli --provider duckduckgo "Explain how transformers work in 3 sentences"
-
-Transformers use self-attention to weigh the relevance of every word against
-every other word in a sequence simultaneously — unlike RNNs which process
-words one at a time. A stack of these attention layers lets the model build
-rich contextual representations of language. This parallelism is why
-transformers train faster and scale better than their predecessors.
-```
-
-AnyCLI drives real browser sessions behind the scenes (via Playwright), so you get the full power of each provider's free tier — right in your shell. Use it as an interactive REPL, pipe it into scripts, or inline source files for instant code review.
+AnyAPI is a **self-hosted API server** built on Playwright browser automation. Start the daemon once; it drives a real browser session and exposes a JSON-RPC socket API. Then call that API from any Python project, shell script, chatbot framework, or tool you're building. A full interactive REPL (`anyapi`) ships as a built-in client — but it's just one of many things you can wire to the API.
 
 > **Legal notice:** This tool automates web interfaces without using official APIs. Use may violate the Terms of Service of individual providers. It is intended for **personal experimentation and research only**. You are responsible for reviewing each provider's ToS before use. The authors accept no liability.
+
+---
+
+## What you can build
+
+- **Chatbots** — a Telegram bot, a Discord bot, a Slack slash-command handler
+- **CLI tools** — a domain-specific shell assistant, a code-review tool, a doc generator
+- **Automation scripts** — summarise PRs, triage issues, generate commit messages
+- **Agent pipelines** — chain calls across providers, route by task type, compare outputs
+- **REPL / playground** — AnyAPI's built-in interactive shell (ships with the package)
+
+All powered by the same free web UIs you already use — no billing setup required.
 
 ---
 
@@ -26,194 +29,300 @@ AnyCLI drives real browser sessions behind the scenes (via Playwright), so you g
 
 | Provider | Free to use | Setup |
 |---|---|---|
-| `duckduckgo` | ✅ | Nothing — just run it |
-| `copilot` | ✅ | Nothing — just run it |
-| `huggingchat` | ✅ | Nothing — just run it |
-| `perplexity` | ✅ | Nothing — just run it |
-| `you` | ✅ | Nothing — just run it |
-| `deepseek` | ✅ | Export cookies + localStorage (5 min) |
-| `chatgpt` | ✅ | Export cookies (5 min) |
-| `gemini` | ✅ | Export cookies (5 min) |
-| `qwen` | ✅ | Export cookies + localStorage (5 min) |
+| `duckduckgo` | ✅ | Nothing — start immediately |
+| `copilot` | ✅ | Nothing — start immediately |
+| `huggingchat` | ✅ | Nothing — start immediately |
+| `perplexity` | ✅ | Nothing — start immediately |
+| `you` | ✅ | Nothing — start immediately |
+| `deepseek` | ✅ | Export cookies + localStorage (~5 min) |
+| `chatgpt` | ✅ | Export cookies (~5 min) |
+| `gemini` | ✅ | Export cookies (~5 min) |
+| `qwen` | ✅ | Export cookies + localStorage (~5 min) |
 
 ---
 
 ## Installation
 
 ```bash
-pip install anycli
+pip install anyapi
 playwright install chromium   # one-time browser download (~150 MB)
 ```
 
-That's it. No accounts, no tokens, no `.env` file.
-
-> Requires Python 3.10+ on Linux or macOS (Windows: WSL2 works great).
+Requires Python 3.10+ on Linux or macOS. WSL2 works great on Windows.
 
 **Install from source:**
 ```bash
-git clone https://github.com/dheeraj7000/anycli
-cd anycli
+git clone https://github.com/dheeraj7000/anyapi
+cd anyapi
 pip install -e .
 playwright install chromium
 ```
 
 ---
 
-## Quick Start — Zero Setup, Zero Cost
+## Quick Start
 
-Two commands and you're talking to an AI:
+### 1 — Start the API server
 
 ```bash
-# Terminal 1 — start the browser engine
-anycli-daemon --provider duckduckgo
+anyapi-daemon --provider duckduckgo
+```
 
-# Terminal 2 — start chatting
-anycli --provider duckduckgo
+The daemon launches Chromium, navigates to the provider, and listens on a Unix socket at `~/.local/share/anyapi/duckduckgo_daemon.sock`. Leave it running.
+
+### 2 — Call it from Python
+
+```python
+import asyncio
+from anyapi.cli.client import DaemonClient
+from pathlib import Path
+
+async def ask(prompt: str, provider: str = "duckduckgo") -> str:
+    sock = Path.home() / f".local/share/anyapi/{provider}_daemon.sock"
+    client = DaemonClient(sock)
+    reply = []
+    async for event in client.send_request("ask", {"prompt": prompt}):
+        if event.event == "token":
+            reply.append(event.data)
+        elif event.event in ("done", "error"):
+            break
+    return "".join(reply)
+
+# Summarise a file
+answer = asyncio.run(ask("Summarise this: " + open("README.md").read()))
+print(answer)
+```
+
+### 3 — Or use the built-in interactive REPL
+
+```bash
+anyapi --provider duckduckgo
 ```
 
 ```
-AnyCLI — Duckduckgo
-Type a prompt, or /help for commands. Ctrl-D to exit.
+AnyAPI — Duckduckgo · /help for commands
 
 › What's the difference between async and parallel?
   Async is about waiting efficiently — one thread handles many tasks by
   yielding control while waiting for I/O. Parallel is about doing multiple
   things at the exact same time across multiple CPU cores...
 
-› /stats
-  Hour: 59 left   Day: 299 left   Burst: 1/5
-
-› /save my-first-session
-  Saved: my-first-session  (id=a3f8c1d2e4b5)
+› /save first-session
+  Saved: first-session  (id=a3f8c1d2e4b5)
 ```
 
-Or skip the REPL entirely and pipe it like any Unix tool:
+### 4 — Or pipe it as a Unix tool
 
 ```bash
-anycli --provider duckduckgo "Summarise this file: $(cat main.py)"
-git diff HEAD~1 | anycli --provider deepseek "Review this diff for bugs"
+anyapi --provider duckduckgo "Summarise: $(cat main.py)"
+git diff HEAD~1 | anyapi --provider deepseek "Review this diff for bugs"
+echo "What is 17 * 89?" | anyapi --provider duckduckgo
+```
+
+---
+
+## API Reference
+
+The daemon accepts JSON-RPC requests over a Unix domain socket. Each request is a newline-delimited JSON object; the daemon streams back events until a `done` or `error` event closes the exchange.
+
+### Request format
+
+```json
+{"id": "uuid", "method": "ask", "params": {"prompt": "Hello!"}}
+```
+
+### Event stream format
+
+```json
+{"id": "uuid", "event": "status", "data": {"stage": "typing"}}
+{"id": "uuid", "event": "token",  "data": "Hello"}
+{"id": "uuid", "event": "token",  "data": " there"}
+{"id": "uuid", "event": "done",   "data": {"text": "Hello there", "chars": 11}}
+```
+
+### Methods
+
+| Method | Params | Description |
+|---|---|---|
+| `ask` | `prompt: str` | Send a prompt; streams `token` events then `done` |
+| `new_chat` | — | Start a fresh browser conversation |
+| `save_conversation` | `name?: str` | Save current conversation |
+| `load_conversation` | `id: str` | Load a saved conversation (prefix match) |
+| `list_conversations` | — | List all saved conversations |
+| `current_conversation` | — | Get full turn history for active conversation |
+| `stats` | — | Rate-limit status and session info |
+| `health` | — | Browser and provider health check |
+| `reload_auth` | — | Re-inject cookies without restarting the daemon |
+| `shutdown` | — | Gracefully shut down the daemon |
+
+### Python client — streaming example
+
+```python
+import asyncio
+from anyapi.cli.client import DaemonClient
+from pathlib import Path
+
+async def stream(prompt: str, provider: str = "duckduckgo"):
+    sock = Path.home() / f".local/share/anyapi/{provider}_daemon.sock"
+    client = DaemonClient(sock)
+    async for event in client.send_request("ask", {"prompt": prompt}):
+        if event.event == "token":
+            print(event.data, end="", flush=True)
+        elif event.event == "done":
+            print()  # newline after response
+            break
+        elif event.event == "error":
+            print(f"\nError: {event.data}")
+            break
+
+asyncio.run(stream("Write a haiku about Unix pipes"))
+```
+
+### Chatbot example (Telegram-style pseudocode)
+
+```python
+from anyapi.cli.client import DaemonClient
+from pathlib import Path
+
+class AIBot:
+    def __init__(self, provider="deepseek"):
+        sock = Path.home() / f".local/share/anyapi/{provider}_daemon.sock"
+        self.client = DaemonClient(sock)
+
+    async def reply(self, user_message: str) -> str:
+        parts = []
+        async for event in self.client.send_request("ask", {"prompt": user_message}):
+            if event.event == "token":
+                parts.append(event.data)
+            elif event.event in ("done", "error"):
+                break
+        return "".join(parts)
+
+bot = AIBot(provider="deepseek")
+
+# In your Telegram/Discord/Slack handler:
+# response = await bot.reply(message.text)
+# await message.reply(response)
 ```
 
 ---
 
 ## Credential Setup (for DeepSeek, ChatGPT, Gemini, Qwen)
 
-AnyCLI reads credentials from:
+AnyAPI reads credentials from:
 ```
-~/.local/share/anycli/providers/<provider>/cookies.json
-~/.local/share/anycli/providers/<provider>/localstorage.json   # deepseek, qwen only
+~/.local/share/anyapi/providers/<provider>/cookies.json
+~/.local/share/anyapi/providers/<provider>/localstorage.json   # deepseek, qwen only
 ```
 
 ### Step-by-step
 
 1. Log in to the provider's website in your normal browser.
-2. Open **DevTools → Application → Cookies**.
-3. Export all cookies for the domain as JSON using the [Cookie-Editor](https://cookie-editor.com/) browser extension (Export → JSON format).
+2. Install the [Cookie-Editor](https://cookie-editor.com/) browser extension.
+3. Open the extension → **Export → JSON format**. Copy the output.
 4. Create the credentials directory and save the file:
 
 ```bash
-mkdir -p ~/.local/share/anycli/providers/deepseek
-chmod 700 ~/.local/share/anycli/providers/deepseek
-
-# Paste your exported cookies JSON:
-nano ~/.local/share/anycli/providers/deepseek/cookies.json
+mkdir -p ~/.local/share/anyapi/providers/deepseek
+chmod 700 ~/.local/share/anyapi/providers/deepseek
+nano ~/.local/share/anyapi/providers/deepseek/cookies.json   # paste here
 ```
 
 5. For **DeepSeek and Qwen** only — also export localStorage:
    - Open DevTools → Console
    - Run: `copy(JSON.stringify(localStorage))`
-   - Save the output:
+   - Save:
 
 ```bash
-nano ~/.local/share/anycli/providers/deepseek/localstorage.json
+nano ~/.local/share/anyapi/providers/deepseek/localstorage.json
 ```
 
-6. Lock down the permissions:
+6. Lock down permissions:
 ```bash
-chmod 600 ~/.local/share/anycli/providers/deepseek/*.json
+chmod 600 ~/.local/share/anyapi/providers/deepseek/*.json
 ```
 
-7. Start the daemon and verify:
+7. Start and verify:
 ```bash
-anycli-daemon --provider deepseek
-# In another terminal:
-anycli --provider deepseek
+anyapi-daemon --provider deepseek
+anyapi --provider deepseek
 › /health
 ```
 
 ---
 
-## Usage
-
-### Daemon
+## Daemon Reference
 
 ```bash
-# Start (runs in foreground — use tmux/screen or a systemd service to background it)
-anycli-daemon --provider deepseek
+# Start (foreground — use tmux/screen or systemd to background it)
+anyapi-daemon --provider duckduckgo
 
-# Show the browser window (useful for first-run auth and debugging)
-anycli-daemon --provider deepseek --headed
+# Watch the browser (useful for first-run auth)
+anyapi-daemon --provider deepseek --headed
 
-# Debug logging
-anycli-daemon --provider duckduckgo --verbose
+# Verbose logging
+anyapi-daemon --provider duckduckgo --verbose
 
 # Custom state directory
-anycli-daemon --provider chatgpt --base-dir /path/to/dir
+anyapi-daemon --provider chatgpt --base-dir /path/to/dir
 ```
 
-### Client
+### Run as a systemd service (background daemon)
+
+```ini
+# ~/.config/systemd/user/anyapi-duckduckgo.service
+[Unit]
+Description=AnyAPI daemon — duckduckgo
+
+[Service]
+ExecStart=%h/.local/bin/anyapi-daemon --provider duckduckgo
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
 
 ```bash
-# Interactive REPL
-anycli
-
-# One-shot query
-anycli "What is the meaning of life?"
-
-# Choose provider (must match the running daemon)
-anycli --provider gemini
-
-# Debug logging
-anycli --verbose
+systemctl --user enable --now anyapi-duckduckgo
 ```
 
-### REPL Slash Commands
+---
+
+## Built-in CLI Client Reference
+
+### REPL slash commands
 
 | Command | Description |
 |---|---|
 | `/help` | Show all commands |
 | `/new` | Start a new conversation |
 | `/list` | List saved conversations |
-| `/load <id>` | Load a saved conversation (use 12-char prefix from `/list`) |
-| `/save [title]` | Save current conversation with optional title |
+| `/load <id>` | Load by 12-char prefix from `/list` |
+| `/save [title]` | Save current conversation |
 | `/file <path>` | Stage a file to inline into your next prompt |
 | `/auth` | Show credential setup instructions |
-| `/stats` | Show rate-limit status and session info |
-| `/health` | Check daemon and browser health |
-| `/clear` | Clear the screen |
-| `/exit` or `/quit` | Exit the REPL |
+| `/stats` | Rate-limit and session info |
+| `/health` | Daemon and browser health check |
+| `/clear` | Clear screen |
+| `/exit` or `/quit` | Exit |
 
-### Inlining Files with `@path`
-
-Reference files directly in your prompts — they are injected as fenced code blocks:
+### Inline files with `@path`
 
 ```
-› Explain this code: @src/main.py
+› Explain this: @src/main.py
 › What's wrong with @tests/test_auth.py?
-› Summarise all Python files: @src/**/*.py
+› Review all: @src/**/*.py
 ```
-
-Glob patterns are supported. The `/file` command also stages files for your next prompt.
 
 ---
 
 ## Docker / Container Usage
 
-If running inside a Docker container without user namespaces, Chromium requires `--no-sandbox`. Enable it with:
+Chromium requires `--no-sandbox` without user namespaces:
 
 ```bash
 export ANYCLI_NO_SANDBOX=1
-anycli-daemon --provider duckduckgo
+anyapi-daemon --provider duckduckgo
 ```
 
 ---
@@ -221,37 +330,47 @@ anycli-daemon --provider duckduckgo
 ## Architecture
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│  anycli (REPL / one-shot)                               │
-│  prompt_toolkit · rich · async JSON-RPC over Unix sock  │
-└──────────────────────┬──────────────────────────────────┘
-                       │ Unix socket (~/.local/share/anycli/<provider>_daemon.sock)
-┌──────────────────────▼──────────────────────────────────┐
-│  anycli-daemon                                          │
-│  Playwright Chromium · rate limiter · conversation mgr  │
-│  Provider plugins: deepseek, chatgpt, gemini, ...       │
-└─────────────────────────────────────────────────────────┘
+  Your code / chatbot / script
+         │
+         │  import DaemonClient
+         │  send_request("ask", {"prompt": "..."})
+         ▼
+  Unix socket  (~/.local/share/anyapi/<provider>_daemon.sock)
+         │
+         ▼
+  anyapi-daemon  (API server)
+  ┌─────────────────────────────────────────┐
+  │  Playwright · Chromium browser          │
+  │  Rate limiter (bucket + burst cap)      │
+  │  Conversation manager (save/load)       │
+  │  Provider plugins: deepseek, chatgpt …  │
+  └─────────────────────────────────────────┘
+
+  anyapi  (built-in reference client)
+  ┌─────────────────────────────────────────┐
+  │  Interactive REPL (prompt_toolkit)      │
+  │  One-shot mode (stdin pipe)             │
+  │  Rich streaming renderer                │
+  └─────────────────────────────────────────┘
 ```
 
-- **Daemon** runs the browser persistently — fast response, no cold-start per query.
-- **Client** is a lightweight process that connects over IPC; multiple clients can share one daemon.
-- **Providers** are Python classes defining DOM selectors and auth logic for each web UI.
+The daemon and CLI are decoupled. Multiple clients can share one daemon. You can replace `anyapi` entirely with your own client — the socket protocol is stable.
 
 ---
 
 ## Limitations
 
-- **Selector fragility:** Providers use DOM selectors that can break when sites update. Open an issue if a provider stops working.
-- **Rate limits:** Web UIs enforce their own quotas. AnyCLI applies conservative local rate limits to avoid triggering them (60 req/hour, 300/day by default).
-- **No true streaming:** Responses are delivered after the AI finishes generating (detected via stability polling), not word-by-word.
-- **Browser context:** Conversation history lives in the browser tab. After a daemon restart, `/load` restores local turn history and navigates to the saved URL, but the full browser context may not perfectly match the original session.
-- **Terms of Service:** Using automated web scraping likely violates each provider's ToS. Use responsibly and at your own risk.
+- **Selector fragility** — Providers use DOM selectors that break when sites update. Open an issue if one stops working.
+- **No true streaming** — Responses arrive after the AI finishes generating (stability polling), not token-by-token in real time.
+- **Rate limits** — AnyAPI applies local caps (60 req/hour, 300/day) to avoid triggering provider-side blocks.
+- **Browser context** — Conversation history lives in the browser tab; `/load` restores turn history and navigates to the saved URL, but the exact browser context may differ after a daemon restart.
+- **Terms of Service** — Browser automation likely violates each provider's ToS. Use responsibly.
 
 ---
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for dev setup, how to add a new provider, and PR guidelines.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for dev setup, adding providers, and PR guidelines.
 
 ```bash
 pip install -e ".[dev]"

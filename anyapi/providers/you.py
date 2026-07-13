@@ -4,7 +4,7 @@ Free AI chat with search integration.
 """
 import asyncio
 
-from anycli.providers.base import ChatProvider, ProviderConfig
+from anyapi.providers.base import ChatProvider, ProviderConfig
 
 
 class YouProvider(ChatProvider):

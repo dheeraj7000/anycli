@@ -1,12 +1,12 @@
 [project]
-name = "anycli"
-version = "0.2.0"
-description = "Terminal assistant powered by free AI web chats — no API key required"
+name = "anyapi"
+version = "0.1.0"
+description = "Self-hosted AI API server — free access to 9 providers via browser automation. Build chatbots, CLIs, and agents without API keys."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
-authors = [{ name = "AnyCLI Contributors" }]
-keywords = ["ai", "cli", "terminal", "chatgpt", "deepseek", "playwright", "automation", "llm"]
+authors = [{ name = "AnyAPI Contributors" }]
+keywords = ["ai", "api", "server", "chatbot", "agent", "chatgpt", "deepseek", "playwright", "automation", "llm"]
 classifiers = [
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
@@ -33,16 +33,18 @@ dev = [
 ]
 
 [project.scripts]
-anycli = "anycli.cli.__main__:main"
-anycli-daemon = "anycli.daemon.__main__:main"
+anyapi = "anyapi.cli.__main__:main"
+anyapi-daemon = "anyapi.daemon.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/dheeraj7000/anycli"
-"Bug Tracker" = "https://github.com/dheeraj7000/anycli/issues"
+Homepage = "https://dheeraj7000.github.io/anyapi/"
+"Bug Tracker" = "https://github.com/dheeraj7000/anyapi/issues"
+Source = "https://github.com/dheeraj7000/anyapi"
 
 [tool.setuptools.packages.find]
 where = ["."]
-exclude = ["deepseek_cli*", "tests*", "*.egg-info", "build*", "dist*"]
+include = ["anyapi*"]
+exclude = ["anycli*", "deepseek_cli*", "tests*", "*.egg-info", "build*", "dist*"]
 
 [build-system]
 requires = ["setuptools>=61.0"]

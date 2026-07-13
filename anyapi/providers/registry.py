@@ -1,20 +1,20 @@
 """Provider registry — maps names to provider classes."""
 from typing import Type
 
-from anycli.providers.base import ChatProvider
+from anyapi.providers.base import ChatProvider
 
 
 def _lazy_providers() -> dict[str, Type[ChatProvider]]:
     """Import providers lazily to avoid circular imports."""
-    from anycli.providers.deepseek import DeepSeekProvider
-    from anycli.providers.chatgpt import ChatGPTProvider
-    from anycli.providers.gemini import GeminiProvider
-    from anycli.providers.duckduckgo import DuckDuckGoProvider
-    from anycli.providers.huggingchat import HuggingChatProvider
-    from anycli.providers.copilot import CopilotProvider
-    from anycli.providers.qwen import QwenProvider
-    from anycli.providers.perplexity import PerplexityProvider
-    from anycli.providers.you import YouProvider
+    from anyapi.providers.deepseek import DeepSeekProvider
+    from anyapi.providers.chatgpt import ChatGPTProvider
+    from anyapi.providers.gemini import GeminiProvider
+    from anyapi.providers.duckduckgo import DuckDuckGoProvider
+    from anyapi.providers.huggingchat import HuggingChatProvider
+    from anyapi.providers.copilot import CopilotProvider
+    from anyapi.providers.qwen import QwenProvider
+    from anyapi.providers.perplexity import PerplexityProvider
+    from anyapi.providers.you import YouProvider
 
     return {
         "deepseek": DeepSeekProvider,

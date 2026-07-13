@@ -6,15 +6,15 @@ import stat
 import sys
 from pathlib import Path
 
-from anycli.daemon.ratelimit import Limiter, LimiterConfig
-from anycli.daemon.conversation import ConversationManager
-from anycli.daemon.server import DaemonServer
-from anycli.providers import PROVIDERS, get_provider_class, ProviderConfig
+from anyapi.daemon.ratelimit import Limiter, LimiterConfig
+from anyapi.daemon.conversation import ConversationManager
+from anyapi.daemon.server import DaemonServer
+from anyapi.providers import PROVIDERS, get_provider_class, ProviderConfig
 
-logger = logging.getLogger("anycli.daemon")
+logger = logging.getLogger("anyapi.daemon")
 
 _DEFAULT_BASE = str(
-    Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share")) / "anycli"
+    Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share")) / "anyapi"
 )
 
 
@@ -122,13 +122,13 @@ async def main_async(args):
 
 def main():
     ap = argparse.ArgumentParser(
-        prog="anycli-daemon",
-        description="AI Chat daemon — automates provider web UIs via Playwright.",
+        prog="anyapi-daemon",
+        description="Self-served API server — automates provider web UIs via Playwright to power chatbots, CLIs, and agents.",
         epilog=(
             "Examples:\n"
-            "  anycli-daemon --provider duckduckgo          # no credentials needed\n"
-            "  anycli-daemon --provider deepseek --headed   # show browser (debug/auth)\n"
-            "  anycli-daemon --provider chatgpt -v          # verbose logging\n"
+            "  anyapi-daemon --provider duckduckgo          # no credentials needed\n"
+            "  anyapi-daemon --provider deepseek --headed   # show browser (debug/auth)\n"
+            "  anyapi-daemon --provider chatgpt -v          # verbose logging\n"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -141,7 +141,7 @@ def main():
     ap.add_argument(
         "--base-dir",
         default=_DEFAULT_BASE,
-        help="Base directory for state, config, and sockets (default: ~/.local/share/anycli)",
+        help="Base directory for state, config, and sockets (default: ~/.local/share/anyapi)",
     )
     ap.add_argument("--cookies", help="Override path to cookies.json for this provider")
     ap.add_argument("--localstorage", help="Override path to localstorage.json for this provider")

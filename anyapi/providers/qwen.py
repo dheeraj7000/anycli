@@ -2,7 +2,7 @@
 
 Very similar to DeepSeek in architecture. Free web chat.
 """
-from anycli.providers.base import ChatProvider, ProviderConfig
+from anyapi.providers.base import ChatProvider, ProviderConfig
 
 
 class QwenProvider(ChatProvider):

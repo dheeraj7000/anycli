@@ -1,5 +1,5 @@
 """DeepSeek provider — chat.deepseek.com"""
-from anycli.providers.base import ChatProvider, ProviderConfig
+from anyapi.providers.base import ChatProvider, ProviderConfig
 
 
 class DeepSeekProvider(ChatProvider):

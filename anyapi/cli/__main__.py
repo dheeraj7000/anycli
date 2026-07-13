@@ -7,11 +7,11 @@ from pathlib import Path
 
 from rich.console import Console
 
-from anycli.cli.client import DaemonClient
-from anycli.providers import PROVIDERS
+from anyapi.cli.client import DaemonClient
+from anyapi.providers import PROVIDERS
 
 _DEFAULT_BASE = str(
-    Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share")) / "anycli"
+    Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share")) / "anyapi"
 )
 
 
@@ -43,7 +43,7 @@ async def one_shot(socket_path: Path, prompt: str):
 
 async def repl_main(socket_path: Path, provider_name: str):
     # Import here to avoid prompt_toolkit init when piping non-interactively
-    from anycli.cli.repl import Repl
+    from anyapi.cli.repl import Repl
     client = DaemonClient(socket_path)
     console = Console()
     repl = Repl(client, console=console, provider_name=provider_name)
@@ -52,13 +52,13 @@ async def repl_main(socket_path: Path, provider_name: str):
 
 def main():
     ap = argparse.ArgumentParser(
-        prog="anycli",
-        description="Terminal AI assistant — connect to a running anycli-daemon.",
+        prog="anyapi",
+        description="Terminal client and reference integration — connect to a running self-served anyapi-daemon API server.",
         epilog=(
             "Examples:\n"
-            "  anycli                          # interactive REPL\n"
-            "  anycli \"What is Python?\"        # one-shot query\n"
-            "  anycli --provider duckduckgo    # use DuckDuckGo (no credentials needed)\n"
+            "  anyapi                          # interactive REPL\n"
+            "  anyapi \"What is Python?\"        # one-shot query\n"
+            "  anyapi --provider duckduckgo    # use DuckDuckGo (no credentials needed)\n"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -73,7 +73,7 @@ def main():
     ap.add_argument(
         "--base-dir",
         default=_DEFAULT_BASE,
-        help="Base directory used to locate the daemon socket (default: ~/.local/share/anycli)",
+        help="Base directory used to locate the daemon socket (default: ~/.local/share/anyapi)",
     )
     ap.add_argument("--verbose", "-v", action="store_true", help="Enable DEBUG logging")
     args = ap.parse_args()
@@ -93,7 +93,7 @@ def main():
     if not socket_path.exists():
         print(
             f"Daemon socket not found at {socket_path}.\n"
-            f"Start the daemon first:  anycli-daemon --provider {args.provider}",
+            f"Start the daemon first:  anyapi-daemon --provider {args.provider}",
             file=sys.stderr,
         )
         sys.exit(2)

@@ -1,7 +1,7 @@
 """Drive the REPL through a real PTY and verify it processes commands.
 
 Requires a running daemon. Usage:
-    anycli-daemon --provider deepseek &
+    anyapi-daemon --provider deepseek &
     python test_repl_pty.py
 """
 import os
@@ -11,7 +11,7 @@ import sys
 import time
 from pathlib import Path
 
-_DEFAULT_SOCKET = str(Path.home() / ".local" / "share" / "anycli" / "deepseek_daemon.sock")
+_DEFAULT_SOCKET = str(Path.home() / ".local" / "share" / "anyapi" / "deepseek_daemon.sock")
 SOCKET = os.environ.get("ANYCLI_SOCKET", _DEFAULT_SOCKET)
 
 CMDS = [
@@ -31,7 +31,7 @@ def main():
         os.environ["TERM"] = "xterm-256color"
         os.environ["COLUMNS"] = "120"
         os.environ["LINES"] = "40"
-        os.execvp("python", ["python", "-m", "anycli.cli", "--socket", SOCKET])
+        os.execvp("python", ["python", "-m", "anyapi.cli", "--socket", SOCKET])
 
     out = b""
     cmd_idx = 0

@@ -4,7 +4,7 @@ No login required. Simplest provider to automate.
 """
 import asyncio
 
-from anycli.providers.base import ChatProvider, ProviderConfig
+from anyapi.providers.base import ChatProvider, ProviderConfig
 
 
 class DuckDuckGoProvider(ChatProvider):

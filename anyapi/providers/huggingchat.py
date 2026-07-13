@@ -4,7 +4,7 @@ Free, open-source models. Optional login (anonymous sessions available).
 """
 import asyncio
 
-from anycli.providers.base import ChatProvider, ProviderConfig
+from anyapi.providers.base import ChatProvider, ProviderConfig
 
 
 class HuggingChatProvider(ChatProvider):

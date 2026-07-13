@@ -1,7 +1,7 @@
 """ChatGPT provider — chatgpt.com"""
 import asyncio
 
-from anycli.providers.base import ChatProvider, ProviderConfig
+from anyapi.providers.base import ChatProvider, ProviderConfig
 
 
 class ChatGPTProvider(ChatProvider):
